@@ -17,7 +17,7 @@ header.topbar{position:sticky;top:0;z-index:50;background:#111827;color:#fff;dis
 .brand-text{min-width:0}
 .team-name{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .team-sub{font-size:11px;color:#9ca3af}
-.top-actions{display:flex;gap:6px;flex:0 0 auto}
+.top-actions{display:flex;gap:6px;flex:0 0 auto;align-items:center}
 .btn-ghost{background:#6b7280;color:#fff}
 nav.tabs{display:flex;gap:6px;padding:8px 10px;background:#1f2937;overflow-x:auto;-webkit-overflow-scrolling:touch;position:sticky;top:60px;z-index:40}
 nav.tabs::-webkit-scrollbar{display:none}
@@ -123,13 +123,13 @@ header.topbar,nav.tabs,.section:not(#sec-report),.no-print,.toast,.login-wrap{di
 
 <div id="loginScreen" class="login-wrap">
   <div class="login-box">
-    <h1>赛车队轮胎管理</h1>
-    <p>请输入团队公共账号。账号由管理员在 Supabase 创建。</p>
-    <div class="field"><label>邮箱</label><input id="loginEmail" type="email" placeholder="team@your-real-domain.com" autocomplete="username"></div>
-    <div class="field" style="margin-top:10px"><label>密码</label><input id="loginPassword" type="password" placeholder="公共密码" autocomplete="current-password"></div>
-    <div class="form-actions"><button class="btn-primary" style="width:100%" onclick="doLogin()">登录</button></div>
+    <h1 data-i18n="loginTitle">赛车队轮胎管理</h1>
+    <p data-i18n="loginDesc">请输入团队公共账号。账号由管理员在 Supabase 创建。</p>
+    <div class="field"><label data-i18n="email">邮箱</label><input id="loginEmail" type="email" placeholder="team@your-real-domain.com" autocomplete="username"></div>
+    <div class="field" style="margin-top:10px"><label data-i18n="password">密码</label><input id="loginPassword" type="password" data-i18n-placeholder="passwordPlaceholder" placeholder="公共密码" autocomplete="current-password"></div>
+    <div class="form-actions"><button class="btn-primary" style="width:100%" onclick="doLogin()" data-i18n="login">登录</button></div>
     <div id="loginMsg" class="login-msg"></div>
-    <p class="hint" style="margin-top:12px">首次使用：先到 Supabase → Authentication → Users 创建公共账号，并关闭公开注册。不要使用 .local / .test 邮箱。</p>
+    <p class="hint" style="margin-top:12px" data-i18n="loginHint">首次使用：先到 Supabase → Authentication → Users 创建公共账号，并关闭公开注册。不要使用 .local / .test 邮箱。</p>
   </div>
 </div>
 
@@ -139,261 +139,266 @@ header.topbar,nav.tabs,.section:not(#sec-report),.no-print,.toast,.login-wrap{di
     <div class="logo-box" id="logoBox"><span>LOGO</span></div>
     <div class="brand-text">
       <div class="team-name" id="teamNameDisplay">赛车队轮胎管理</div>
-      <div class="team-sub" id="saveStatus">云端同步中…</div>
+      <div class="team-sub" id="saveStatus" data-i18n="cloudSyncing">云端同步中…</div>
     </div>
   </div>
   <div class="top-actions">
-    <button class="btn-ghost" onclick="doLogout()">退出</button>
+    <select id="langSelect" onchange="setLang(this.value)" style="width:auto;padding:6px;font-size:13px">
+      <option value="zh-CN">简体中文</option>
+      <option value="zh-TW">繁體中文</option>
+      <option value="en">English</option>
+    </select>
+    <button class="btn-ghost" onclick="doLogout()" data-i18n="logout">退出</button>
   </div>
 </header>
 
 <nav class="tabs" id="tabs">
-  <button class="tab active" data-tab="inventory">库存</button>
-  <button class="tab" data-tab="events">赛事</button>
-  <button class="tab" data-tab="entry">使用/检查</button>
-  <button class="tab" data-tab="report">报表</button>
-  <button class="tab" data-tab="search">查询</button>
-  <button class="tab" data-tab="settings">数据/设置</button>
+  <button class="tab active" data-tab="inventory" data-i18n="tabInventory">库存</button>
+  <button class="tab" data-tab="events" data-i18n="tabEvents">赛事</button>
+  <button class="tab" data-tab="entry" data-i18n="tabEntry">使用/检查</button>
+  <button class="tab" data-tab="report" data-i18n="tabReport">报表</button>
+  <button class="tab" data-tab="search" data-i18n="tabSearch">查询</button>
+  <button class="tab" data-tab="settings" data-i18n="tabSettings">数据/设置</button>
 </nav>
 
 <main>
 <section id="sec-inventory" class="section active">
-  <h2>轮胎库存</h2>
+  <h2 data-i18n="hInventory">轮胎库存</h2>
   <div class="stat-chips" id="invStat"></div>
   <div class="card">
     <div class="form-grid">
       <div class="field">
-        <label>FIA编号</label>
+        <label data-i18n="fiaId">FIA编号</label>
         <div class="input-row">
-          <input id="fia" placeholder="FIA编号" autocomplete="off">
-          <button class="btn-sm" onclick="scanFia()">扫码</button>
-          <button class="btn-sm btn-ghost" onclick="document.getElementById('fiaFile').click()">图片</button>
+          <input id="fia" data-i18n-placeholder="fiaPlaceholder" placeholder="FIA编号" autocomplete="off">
+          <button class="btn-sm" onclick="scanFia()" data-i18n="scan">扫码</button>
+          <button class="btn-sm btn-ghost" onclick="document.getElementById('fiaFile').click()" data-i18n="image">图片</button>
           <input type="file" id="fiaFile" accept="image/*" style="display:none" onchange="onFiaFile(this)">
         </div>
       </div>
-      <div class="field"><label>标记 LIFE NO.</label><input id="life" placeholder="如 6-R5-03" autocomplete="off"></div>
-      <div class="field"><label>品牌</label><input id="brand" list="brandList" placeholder="输入搜索或手动添加" autocomplete="off"></div>
-      <div class="field"><label>型号</label><input id="model" list="compoundList" placeholder="如 ECSTA S700" autocomplete="off"></div>
-      <div class="field"><label>类型</label><select id="type"><option>干胎</option><option>雨胎</option></select></div>
-      <div class="field"><label>尺寸</label><input id="size" list="sizeList" placeholder="如 27/65/18" autocomplete="off"></div>
-      <div class="field"><label>初始里程 km</label><input id="initKm" type="number" inputmode="decimal" placeholder="0"></div>
-      <div class="field"><label>库位</label><input id="loc" placeholder="行—列 如 3—1" autocomplete="off"></div>
-      <div class="field"><label>状态</label><select id="status"><option>在库</option><option>已装</option><option>已报废</option></select></div>
-      <div class="field"><label>照片</label><input type="file" id="photo" accept="image/*" onchange="onTyrePhotoChange(this)"></div>
+      <div class="field"><label data-i18n="lifeNo">标记 LIFE NO.</label><input id="life" data-i18n-placeholder="lifePlaceholder" placeholder="如 6-R5-03" autocomplete="off"></div>
+      <div class="field"><label data-i18n="brand">品牌</label><input id="brand" list="brandList" data-i18n-placeholder="brandPlaceholder" placeholder="输入搜索或手动添加" autocomplete="off"></div>
+      <div class="field"><label data-i18n="model">型号</label><input id="model" list="compoundList" data-i18n-placeholder="modelPlaceholder" placeholder="如 ECSTA S700" autocomplete="off"></div>
+      <div class="field"><label data-i18n="type">类型</label><select id="type"><option value="干胎" data-i18n="tySlick">干胎</option><option value="雨胎" data-i18n="tyWet">雨胎</option></select></div>
+      <div class="field"><label data-i18n="size">尺寸</label><input id="size" list="sizeList" data-i18n-placeholder="sizePlaceholder" placeholder="如 27/65/18" autocomplete="off"></div>
+      <div class="field"><label data-i18n="initKm">初始里程 km</label><input id="initKm" type="number" inputmode="decimal" placeholder="0"></div>
+      <div class="field"><label data-i18n="location">库位</label><input id="loc" data-i18n-placeholder="locationPlaceholder" placeholder="行—列 如 3—1" autocomplete="off"></div>
+      <div class="field"><label data-i18n="status">状态</label><select id="status"><option value="在库" data-i18n="stInStock">在库</option><option value="已装" data-i18n="stMounted">已装</option><option value="已报废" data-i18n="stScrapped">已报废</option></select></div>
+      <div class="field"><label data-i18n="photo">照片</label><input type="file" id="photo" accept="image/*" onchange="onTyrePhotoChange(this)"></div>
     </div>
     <div class="form-actions">
-      <button class="btn-primary" onclick="saveTyre()">保存轮胎</button>
-      <button class="btn-ghost" onclick="clearTyreForm()">清空</button>
+      <button class="btn-primary" onclick="saveTyre()" data-i18n="saveTyre">保存轮胎</button>
+      <button class="btn-ghost" onclick="clearTyreForm()" data-i18n="clear">清空</button>
     </div>
   </div>
   <div class="card no-print">
     <div class="form-grid">
-      <div class="field"><label>已选轮胎</label><div id="tyreSelCount" class="hint">已选 0 条</div></div>
+      <div class="field"><label data-i18n="batchSelected">已选轮胎</label><div id="tyreSelCount" class="hint">0</div></div>
       <div class="field">
-        <label>批量修改字段</label>
+        <label data-i18n="batchField">批量修改字段</label>
         <select id="batchTyreField">
-          <option value="status">状态</option>
-          <option value="location">库位</option>
-          <option value="brand">品牌</option>
-          <option value="model">型号</option>
-          <option value="type">类型</option>
-          <option value="size">尺寸</option>
+          <option value="status" data-i18n="status">状态</option>
+          <option value="location" data-i18n="location">库位</option>
+          <option value="brand" data-i18n="brand">品牌</option>
+          <option value="model" data-i18n="model">型号</option>
+          <option value="type" data-i18n="type">类型</option>
+          <option value="size" data-i18n="size">尺寸</option>
         </select>
       </div>
-      <div class="field"><label>新值</label><input id="batchTyreValue" placeholder="状态填 在库/已装/已报废；类型填 干胎/雨胎"></div>
+      <div class="field"><label data-i18n="batchNewValue">新值</label><input id="batchTyreValue" data-i18n-placeholder="batchTyrePlaceholder" placeholder="状态填 在库/已装/已报废；类型填 干胎/雨胎"></div>
     </div>
     <div class="form-actions">
-      <button class="btn-primary" onclick="batchEditTyres()">批量编辑选中</button>
-      <button class="btn-danger" onclick="batchDeleteTyres()">批量删除选中</button>
+      <button class="btn-primary" onclick="batchEditTyres()" data-i18n="batchEdit">批量编辑选中</button>
+      <button class="btn-danger" onclick="batchDeleteTyres()" data-i18n="batchDelete">批量删除选中</button>
     </div>
   </div>
   <div class="tablewrap" id="tyreList"></div>
 </section>
 
 <section id="sec-events" class="section">
-  <h2>赛事 / 试车</h2>
+  <h2 data-i18n="hEvents">赛事 / 试车</h2>
   <div class="card">
     <div class="form-grid">
-      <div class="field"><label>赛事名称</label><input id="evName" placeholder="如 绍兴R6" autocomplete="off"></div>
-      <div class="field"><label>日期</label><input id="evDate" type="date"></div>
-      <div class="field"><label>赛道</label><input id="evCircuit" list="circuitList" placeholder="输入搜索，如 珠海" autocomplete="off" oninput="onCircuitInput()"></div>
-      <div class="field"><label>赛道长度 km</label><input id="evLen" type="number" step="0.001" placeholder="自动填充"></div>
-      <div class="field"><label>车号</label><input id="evCar" placeholder="6" autocomplete="off"></div>
-      <div class="field"><label>车手</label><input id="evDriver" placeholder="车手姓名" autocomplete="off"></div>
-      <div class="field"><label>工程师</label><input id="evEngineer" placeholder="工程师" autocomplete="off"></div>
+      <div class="field"><label data-i18n="eventName">赛事名称</label><input id="evName" data-i18n-placeholder="eventNamePlaceholder" placeholder="如 绍兴R6" autocomplete="off"></div>
+      <div class="field"><label data-i18n="date">日期</label><input id="evDate" type="date"></div>
+      <div class="field"><label data-i18n="circuit">赛道</label><input id="evCircuit" list="circuitList" data-i18n-placeholder="circuitPlaceholder" placeholder="输入搜索，如 珠海" autocomplete="off" oninput="onCircuitInput()"></div>
+      <div class="field"><label data-i18n="circuitLength">赛道长度 km</label><input id="evLen" type="number" step="0.001" data-i18n-placeholder="autoFill" placeholder="自动填充"></div>
+      <div class="field"><label data-i18n="carNo">车号</label><input id="evCar" placeholder="6" autocomplete="off"></div>
+      <div class="field"><label data-i18n="driver">车手</label><input id="evDriver" data-i18n-placeholder="driverPlaceholder" placeholder="车手姓名" autocomplete="off"></div>
+      <div class="field"><label data-i18n="engineer">工程师</label><input id="evEngineer" data-i18n-placeholder="engineerPlaceholder" placeholder="工程师" autocomplete="off"></div>
     </div>
-    <div class="form-actions"><button class="btn-primary" onclick="addEvent()">新增赛事</button></div>
+    <div class="form-actions"><button class="btn-primary" onclick="addEvent()" data-i18n="addEvent">新增赛事</button></div>
   </div>
   <div class="card no-print">
     <div class="form-grid">
-      <div class="field"><label>已选赛事</label><div id="eventSelCount" class="hint">已选 0 条</div></div>
+      <div class="field"><label data-i18n="batchSelected">已选赛事</label><div id="eventSelCount" class="hint">0</div></div>
       <div class="field">
-        <label>批量修改字段</label>
+        <label data-i18n="batchField">批量修改字段</label>
         <select id="batchEventField">
-          <option value="circuit">赛道</option>
-          <option value="driver">车手</option>
-          <option value="engineer">工程师</option>
-          <option value="car_no">车号</option>
+          <option value="circuit" data-i18n="circuit">赛道</option>
+          <option value="driver" data-i18n="driver">车手</option>
+          <option value="engineer" data-i18n="engineer">工程师</option>
+          <option value="car_no" data-i18n="carNo">车号</option>
         </select>
       </div>
-      <div class="field"><label>新值</label><input id="batchEventValue" placeholder="输入新值"></div>
+      <div class="field"><label data-i18n="batchNewValue">新值</label><input id="batchEventValue" data-i18n-placeholder="enterNewValue" placeholder="输入新值"></div>
     </div>
     <div class="form-actions">
-      <button class="btn-primary" onclick="batchEditEvents()">批量编辑选中</button>
-      <button class="btn-danger" onclick="batchDeleteEvents()">批量删除选中</button>
+      <button class="btn-primary" onclick="batchEditEvents()" data-i18n="batchEdit">批量编辑选中</button>
+      <button class="btn-danger" onclick="batchDeleteEvents()" data-i18n="batchDelete">批量删除选中</button>
     </div>
   </div>
   <div class="tablewrap" id="eventList"></div>
 </section>
 
 <section id="sec-entry" class="section">
-  <h2>使用记录 / 赛后检查</h2>
+  <h2 data-i18n="hEntry">使用记录 / 赛后检查</h2>
   <div class="card">
-    <h3>使用记录</h3>
+    <h3 data-i18n="usageRecord">使用记录</h3>
     <div class="form-grid">
-      <div class="field"><label>赛事</label><select id="uEvent" onchange="renderUsages()"></select></div>
-      <div class="field"><label>搜索轮胎</label><input id="uTyreSearch" placeholder="FIA/标记/状态筛选" oninput="filterTyreSelect('uTyre',this.value)"></div>
-      <div class="field"><label>轮胎</label><select id="uTyre"></select></div>
-      <div class="field"><label>节次（可手动输入）</label><input id="uSession" list="sessionList" placeholder="FP1 / Q1 / 自定义" autocomplete="off"></div>
-      <div class="field"><label>轮位</label><select id="uPos"><option>FL</option><option>FR</option><option>RL</option><option>RR</option></select></div>
-      <div class="field"><label>圈数</label><input id="uLaps" type="number" inputmode="numeric" placeholder="13"></div>
-      <div class="field"><label>备注</label><input id="uNote" placeholder="可选" autocomplete="off"></div>
+      <div class="field"><label data-i18n="event">赛事</label><select id="uEvent" onchange="renderUsages()"></select></div>
+      <div class="field"><label data-i18n="searchTyre">搜索轮胎</label><input id="uTyreSearch" data-i18n-placeholder="searchTyrePlaceholder" placeholder="FIA/标记/状态筛选" oninput="filterTyreSelect('uTyre',this.value)"></div>
+      <div class="field"><label data-i18n="tyre">轮胎</label><select id="uTyre"></select></div>
+      <div class="field"><label data-i18n="session">节次（可手动输入）</label><input id="uSession" list="sessionList" data-i18n-placeholder="sessionPlaceholder" placeholder="FP1 / Q1 / 自定义" autocomplete="off"></div>
+      <div class="field"><label data-i18n="position">轮位</label><select id="uPos"><option>FL</option><option>FR</option><option>RL</option><option>RR</option></select></div>
+      <div class="field"><label data-i18n="laps">圈数</label><input id="uLaps" type="number" inputmode="numeric" placeholder="13"></div>
+      <div class="field"><label data-i18n="note">备注</label><input id="uNote" data-i18n-placeholder="optional" placeholder="可选" autocomplete="off"></div>
     </div>
-    <div class="form-actions"><button class="btn-primary" onclick="addUsage()">保存使用</button></div>
+    <div class="form-actions"><button class="btn-primary" onclick="addUsage()" data-i18n="saveUsage">保存使用</button></div>
   </div>
   <div class="card no-print">
     <div class="form-grid">
-      <div class="field"><label>已选使用记录</label><div id="usageSelCount" class="hint">已选 0 条</div></div>
+      <div class="field"><label data-i18n="batchSelectedUsage">已选使用记录</label><div id="usageSelCount" class="hint">0</div></div>
       <div class="field">
-        <label>批量修改字段</label>
+        <label data-i18n="batchField">批量修改字段</label>
         <select id="batchUsageField">
-          <option value="session">节次</option>
-          <option value="position">轮位</option>
-          <option value="note">备注</option>
+          <option value="session" data-i18n="sessionShort">节次</option>
+          <option value="position" data-i18n="position">轮位</option>
+          <option value="note" data-i18n="note">备注</option>
         </select>
       </div>
-      <div class="field"><label>新值</label><input id="batchUsageValue" placeholder="如 Q1 / FL / 备注"></div>
+      <div class="field"><label data-i18n="batchNewValue">新值</label><input id="batchUsageValue" data-i18n-placeholder="batchUsagePlaceholder" placeholder="如 Q1 / FL / 备注"></div>
     </div>
     <div class="form-actions">
-      <button class="btn-primary" onclick="batchEditUsages()">批量编辑选中</button>
-      <button class="btn-danger" onclick="batchDeleteUsages()">批量删除选中</button>
+      <button class="btn-primary" onclick="batchEditUsages()" data-i18n="batchEdit">批量编辑选中</button>
+      <button class="btn-danger" onclick="batchDeleteUsages()" data-i18n="batchDelete">批量删除选中</button>
     </div>
   </div>
   <div class="tablewrap" id="usageList"></div>
 
   <div class="card">
-    <h3>赛后检查</h3>
+    <h3 data-i18n="inspection">赛后检查</h3>
     <div class="form-grid">
-      <div class="field"><label>赛事</label><select id="iEvent" onchange="renderInspections()"></select></div>
-      <div class="field"><label>搜索轮胎</label><input id="iTyreSearch" placeholder="FIA/标记/状态筛选" oninput="filterTyreSelect('iTyre',this.value)"></div>
-      <div class="field"><label>轮胎</label><select id="iTyre"></select></div>
-      <div class="field"><label>磨损 mm</label><input id="iWear" placeholder="1.5" inputmode="decimal"></div>
-      <div class="field"><label>胎压</label><input id="iPressure" placeholder="2.1" inputmode="decimal"></div>
-      <div class="field"><label>温度</label><input id="iTemp" placeholder="80" inputmode="decimal"></div>
-      <div class="field"><label>损伤/修补</label><input id="iDamage" placeholder="无 / 补胎" autocomplete="off"></div>
-      <div class="field"><label>动作</label><select id="iAction"><option>KEEP</option><option>SCRAP</option></select></div>
-      <div class="field"><label>检查照片</label><input type="file" id="iPhoto" accept="image/*" onchange="onInspPhotoChange(this)"></div>
+      <div class="field"><label data-i18n="event">赛事</label><select id="iEvent" onchange="renderInspections()"></select></div>
+      <div class="field"><label data-i18n="searchTyre">搜索轮胎</label><input id="iTyreSearch" data-i18n-placeholder="searchTyrePlaceholder" placeholder="FIA/标记/状态筛选" oninput="filterTyreSelect('iTyre',this.value)"></div>
+      <div class="field"><label data-i18n="tyre">轮胎</label><select id="iTyre"></select></div>
+      <div class="field"><label data-i18n="wear">磨损 mm</label><input id="iWear" placeholder="1.5" inputmode="decimal"></div>
+      <div class="field"><label data-i18n="pressure">胎压</label><input id="iPressure" placeholder="2.1" inputmode="decimal"></div>
+      <div class="field"><label data-i18n="temp">温度</label><input id="iTemp" placeholder="80" inputmode="decimal"></div>
+      <div class="field"><label data-i18n="damage">损伤/修补</label><input id="iDamage" data-i18n-placeholder="damagePlaceholder" placeholder="无 / 补胎" autocomplete="off"></div>
+      <div class="field"><label data-i18n="action">动作</label><select id="iAction"><option>KEEP</option><option>SCRAP</option></select></div>
+      <div class="field"><label data-i18n="inspPhoto">检查照片</label><input type="file" id="iPhoto" accept="image/*" onchange="onInspPhotoChange(this)"></div>
     </div>
-    <div class="form-actions"><button class="btn-primary" onclick="addInspection()">保存检查</button></div>
+    <div class="form-actions"><button class="btn-primary" onclick="addInspection()" data-i18n="saveInspection">保存检查</button></div>
   </div>
   <div class="card no-print">
     <div class="form-grid">
-      <div class="field"><label>已选检查记录</label><div id="inspSelCount" class="hint">已选 0 条</div></div>
+      <div class="field"><label data-i18n="batchSelectedInsp">已选检查记录</label><div id="inspSelCount" class="hint">0</div></div>
     </div>
     <div class="form-actions">
-      <button class="btn-danger" onclick="batchDeleteInspections()">批量删除选中</button>
+      <button class="btn-danger" onclick="batchDeleteInspections()" data-i18n="batchDelete">批量删除选中</button>
     </div>
   </div>
   <div class="tablewrap" id="inspectionList"></div>
 </section>
 
 <section id="sec-report" class="section">
-  <h2>赛事轮胎履历表</h2>
+  <h2 data-i18n="hReport">赛事轮胎履历表</h2>
   <div class="card no-print">
     <div class="form-grid">
-      <div class="field"><label>选择赛事</label><select id="rEvent"></select></div>
+      <div class="field"><label data-i18n="reportSelectEvent">选择赛事</label><select id="rEvent"></select></div>
     </div>
     <div class="form-actions">
-      <button class="btn-primary" onclick="renderReport()">生成报表</button>
-      <button class="btn-ghost" onclick="printReport()">打印 / 存PDF</button>
-      <button class="btn-ghost" onclick="exportReportCSV()">导出CSV</button>
+      <button class="btn-primary" onclick="renderReport()" data-i18n="generateReport">生成报表</button>
+      <button class="btn-ghost" onclick="printReport()" data-i18n="printPdf">打印 / 存PDF</button>
+      <button class="btn-ghost" onclick="exportReportCSV()" data-i18n="exportCsv">导出CSV</button>
     </div>
   </div>
   <div id="reportArea"></div>
 </section>
 
 <section id="sec-search" class="section">
-  <h2>轮胎检索查询</h2>
+  <h2 data-i18n="hSearch">轮胎检索查询</h2>
   <div class="card">
     <div class="form-grid">
-      <div class="field"><label>关键字</label><input id="sKeyword" placeholder="FIA / 标记 / 品牌 / 库位" autocomplete="off"></div>
-      <div class="field"><label>赛事名称</label><select id="sEvent"><option value="">全部赛事</option></select></div>
-      <div class="field"><label>车手</label><input id="sDriver" placeholder="车手姓名" autocomplete="off"></div>
-      <div class="field"><label>类型</label><select id="sType"><option value="">全部</option><option>干胎</option><option>雨胎</option></select></div>
-      <div class="field"><label>状态</label><select id="sStatus"><option value="">全部</option><option>在库</option><option>已装</option><option>已报废</option></select></div>
+      <div class="field"><label data-i18n="searchKeyword">关键字</label><input id="sKeyword" data-i18n-placeholder="searchKeywordPlaceholder" placeholder="FIA / 标记 / 品牌 / 库位" autocomplete="off"></div>
+      <div class="field"><label data-i18n="eventNameSearch">赛事名称</label><select id="sEvent"><option value="" data-i18n="allEvents">全部赛事</option></select></div>
+      <div class="field"><label data-i18n="driver">车手</label><input id="sDriver" data-i18n-placeholder="driverPlaceholder" placeholder="车手姓名" autocomplete="off"></div>
+      <div class="field"><label data-i18n="type">类型</label><select id="sType"><option value="" data-i18n="all">全部</option><option value="干胎" data-i18n="tySlick">干胎</option><option value="雨胎" data-i18n="tyWet">雨胎</option></select></div>
+      <div class="field"><label data-i18n="status">状态</label><select id="sStatus"><option value="" data-i18n="all">全部</option><option value="在库" data-i18n="stInStock">在库</option><option value="已装" data-i18n="stMounted">已装</option><option value="已报废" data-i18n="stScrapped">已报废</option></select></div>
     </div>
     <div class="form-actions">
-      <button class="btn-primary" onclick="doSearch()">查询</button>
-      <button class="btn-ghost" onclick="clearSearch()">重置</button>
+      <button class="btn-primary" onclick="doSearch()" data-i18n="search">查询</button>
+      <button class="btn-ghost" onclick="clearSearch()" data-i18n="reset">重置</button>
     </div>
   </div>
   <div class="tablewrap" id="searchResult"></div>
 </section>
 
 <section id="sec-settings" class="section">
-  <h2>数据 / 设置</h2>
+  <h2 data-i18n="hSettings">数据 / 设置</h2>
   <div class="card">
-    <h3>车队信息</h3>
+    <h3 data-i18n="teamInfo">车队信息</h3>
     <div class="form-grid">
-      <div class="field"><label>车队名称</label><input id="setTeamName" placeholder="车队名称"></div>
-      <div class="field"><label>车队LOGO</label><input type="file" id="setLogo" accept="image/*" onchange="onLogoFile(this)"></div>
-      <div class="field"><label>LOGO大小(px)</label><input id="setLogoSize" type="number" inputmode="numeric" value="60"></div>
+      <div class="field"><label data-i18n="teamName">车队名称</label><input id="setTeamName" data-i18n-placeholder="teamNamePlaceholder" placeholder="车队名称"></div>
+      <div class="field"><label data-i18n="teamLogo">车队LOGO</label><input type="file" id="setLogo" accept="image/*" onchange="onLogoFile(this)"></div>
+      <div class="field"><label data-i18n="logoSize">LOGO大小(px)</label><input id="setLogoSize" type="number" inputmode="numeric" value="60"></div>
     </div>
     <div class="form-actions">
-      <button class="btn-primary" onclick="saveSettings()">保存设置</button>
-      <button class="btn-ghost" onclick="removeLogo()">移除LOGO</button>
-    </div>
-  </div>
-
-  <div class="card">
-    <h3>数据备份</h3>
-    <p class="hint">数据已在云端。仍建议定期导出 JSON 文件到网盘，作为额外备份。</p>
-    <div class="form-actions">
-      <button class="btn-primary" onclick="exportJSON()">导出JSON备份</button>
+      <button class="btn-primary" onclick="saveSettings()" data-i18n="saveSettings">保存设置</button>
+      <button class="btn-ghost" onclick="removeLogo()" data-i18n="removeLogo">移除LOGO</button>
     </div>
   </div>
 
   <div class="card">
-    <h3>批量导入轮胎</h3>
-    <p class="hint">CSV/粘贴文本，第一行表头：FIA编号,标记,品牌,型号,类型,尺寸,初始里程,库位,状态。相同标记会更新。支持 UTF-8 和 GBK/ANSI CSV。</p>
+    <h3 data-i18n="dataBackup">数据备份</h3>
+    <p class="hint" data-i18n="backupHint">数据已在云端。仍建议定期导出 JSON 文件到网盘，作为额外备份。</p>
     <div class="form-actions">
-      <button class="btn-ghost" onclick="downloadTyreTemplate()">下载模板</button>
-      <button class="btn-ghost" onclick="document.getElementById('importTyreFile').click()">选择CSV文件</button>
+      <button class="btn-primary" onclick="exportJSON()" data-i18n="exportJson">导出JSON备份</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 data-i18n="importTyres">批量导入轮胎</h3>
+    <p class="hint" data-i18n="importTyresHint">CSV/粘贴文本，第一行表头：FIA编号,标记,品牌,型号,类型,尺寸,初始里程,库位,状态。相同标记会更新。支持 UTF-8 和 GBK/ANSI CSV。</p>
+    <div class="form-actions">
+      <button class="btn-ghost" onclick="downloadTyreTemplate()" data-i18n="downloadTemplate">下载模板</button>
+      <button class="btn-ghost" onclick="document.getElementById('importTyreFile').click()" data-i18n="chooseCsv">选择CSV文件</button>
       <input type="file" id="importTyreFile" accept=".csv,.txt" style="display:none" onchange="onImportFile(this,'importTyreText')">
     </div>
-    <textarea id="importTyreText" rows="4" placeholder="也可粘贴CSV文本..." style="margin-top:8px;"></textarea>
-    <div class="form-actions"><button class="btn-primary" onclick="doImportTyres()">导入轮胎</button></div>
+    <textarea id="importTyreText" rows="4" data-i18n-placeholder="pasteCsv" placeholder="也可粘贴CSV文本..." style="margin-top:8px;"></textarea>
+    <div class="form-actions"><button class="btn-primary" onclick="doImportTyres()" data-i18n="importTyresBtn">导入轮胎</button></div>
   </div>
 
   <div class="card">
-    <h3>批量导入赛事</h3>
-    <p class="hint">表头：赛事名称,日期,赛道,赛道长度,车号,车手,工程师。</p>
+    <h3 data-i18n="importEvents">批量导入赛事</h3>
+    <p class="hint" data-i18n="importEventsHint">表头：赛事名称,日期,赛道,赛道长度,车号,车手,工程师。</p>
     <div class="form-actions">
-      <button class="btn-ghost" onclick="downloadEventTemplate()">下载模板</button>
-      <button class="btn-ghost" onclick="document.getElementById('importEventFile').click()">选择CSV文件</button>
+      <button class="btn-ghost" onclick="downloadEventTemplate()" data-i18n="downloadTemplate">下载模板</button>
+      <button class="btn-ghost" onclick="document.getElementById('importEventFile').click()" data-i18n="chooseCsv">选择CSV文件</button>
       <input type="file" id="importEventFile" accept=".csv,.txt" style="display:none" onchange="onImportFile(this,'importEventText')">
     </div>
-    <textarea id="importEventText" rows="4" placeholder="也可粘贴CSV文本..." style="margin-top:8px;"></textarea>
-    <div class="form-actions"><button class="btn-primary" onclick="doImportEvents()">导入赛事</button></div>
+    <textarea id="importEventText" rows="4" data-i18n-placeholder="pasteCsv" placeholder="也可粘贴CSV文本..." style="margin-top:8px;"></textarea>
+    <div class="form-actions"><button class="btn-primary" onclick="doImportEvents()" data-i18n="importEventsBtn">导入赛事</button></div>
   </div>
 
   <div class="card">
-    <h3>数据库（品牌 / 赛道 / 型号 / 尺寸 / 节次）</h3>
-    <div class="db-row"><div class="db-label">品牌</div><div class="stat-chips" id="dbBrands"></div><div class="db-add"><input id="dbBrandInput" placeholder="新增品牌"><button onclick="addDbItem('brands','dbBrandInput')">+</button></div></div>
-    <div class="db-row"><div class="db-label">赛道</div><div class="stat-chips" id="dbCircuits"></div><div class="db-add"><input id="dbCircuitInput" placeholder="新增赛道"><input id="dbCircuitLen" placeholder="长度km" style="max-width:90px"><button onclick="addDbCircuit()">+</button></div></div>
-    <div class="db-row"><div class="db-label">型号</div><div class="stat-chips" id="dbCompounds"></div><div class="db-add"><input id="dbCompoundInput" placeholder="新增型号"><button onclick="addDbItem('compounds','dbCompoundInput')">+</button></div></div>
-    <div class="db-row"><div class="db-label">尺寸</div><div class="stat-chips" id="dbSizes"></div><div class="db-add"><input id="dbSizeInput" placeholder="新增尺寸"><button onclick="addDbItem('sizes','dbSizeInput')">+</button></div></div>
-    <div class="db-row"><div class="db-label">节次</div><div class="stat-chips" id="dbSessions"></div><div class="db-add"><input id="dbSessionInput" placeholder="新增节次"><button onclick="addDbItem('sessions','dbSessionInput')">+</button></div></div>
+    <h3 data-i18n="dbTitle">数据库（品牌 / 赛道 / 型号 / 尺寸 / 节次）</h3>
+    <div class="db-row"><div class="db-label" data-i18n="brand">品牌</div><div class="stat-chips" id="dbBrands"></div><div class="db-add"><input id="dbBrandInput" data-i18n-placeholder="addBrand" placeholder="新增品牌"><button onclick="addDbItem('brands','dbBrandInput')">+</button></div></div>
+    <div class="db-row"><div class="db-label" data-i18n="circuit">赛道</div><div class="stat-chips" id="dbCircuits"></div><div class="db-add"><input id="dbCircuitInput" data-i18n-placeholder="addCircuit" placeholder="新增赛道"><input id="dbCircuitLen" data-i18n-placeholder="lengthKm" placeholder="长度km" style="max-width:90px"><button onclick="addDbCircuit()">+</button></div></div>
+    <div class="db-row"><div class="db-label" data-i18n="model">型号</div><div class="stat-chips" id="dbCompounds"></div><div class="db-add"><input id="dbCompoundInput" data-i18n-placeholder="addModel" placeholder="新增型号"><button onclick="addDbItem('compounds','dbCompoundInput')">+</button></div></div>
+    <div class="db-row"><div class="db-label" data-i18n="size">尺寸</div><div class="stat-chips" id="dbSizes"></div><div class="db-add"><input id="dbSizeInput" data-i18n-placeholder="addSize" placeholder="新增尺寸"><button onclick="addDbItem('sizes','dbSizeInput')">+</button></div></div>
+    <div class="db-row"><div class="db-label" data-i18n="sessionShort">节次</div><div class="stat-chips" id="dbSessions"></div><div class="db-add"><input id="dbSessionInput" data-i18n-placeholder="addSession" placeholder="新增节次"><button onclick="addDbItem('sessions','dbSessionInput')">+</button></div></div>
   </div>
 </section>
 </main>
@@ -408,12 +413,8 @@ header.topbar,nav.tabs,.section:not(#sec-report),.no-print,.toast,.login-wrap{di
 <div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-if(!window.supabase){document.write('<script src="https://unpkg.com/@supabase/supabase-js@2"><\/script>');}
-</script>
-<script>
-if(!window.supabase){document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/supabase/2.39.3/supabase.min.js"><\/script>');}
-</script>
+<script>if(!window.supabase){document.write('<script src="https://unpkg.com/@supabase/supabase-js@2"><\/script>');}</script>
+<script>if(!window.supabase){document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/supabase/2.39.3/supabase.min.js"><\/script>');}</script>
 <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.9/html5-qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.20.0/umd/index.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"></script>
@@ -423,31 +424,83 @@ const SUPABASE_URL='https://cgbrmxfajlcxpihsngkj.supabase.co';
 const SUPABASE_KEY='sb_publishable_5-8mdDX231vguGLIXCowgQ_HJKz6bUA';
 const BUCKET='tyre-photos';
 
-let sb=null;
-let sbInitError='';
-try{
-  if(!window.supabase)throw new Error('Supabase SDK 未加载成功，可能是网络问题');
-  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-}catch(e){sbInitError=e&&e.message?e.message:'初始化失败'}
+let lang=localStorage.getItem('tyre_lang')||'zh-CN';
+const I18N={
+'zh-CN':{},
+'zh-TW':{
+appTitle:'賽車隊輪胎管理 · 雲端版',loginTitle:'賽車隊輪胎管理',loginDesc:'請輸入團隊公共帳號。帳號由管理員在 Supabase 建立。',email:'郵箱',password:'密碼',passwordPlaceholder:'公共密碼',login:'登入',loginHint:'首次使用：先到 Supabase → Authentication → Users 建立公共帳號，並關閉公開註冊。不要使用 .local / .test 郵箱。',logout:'登出',cloudSyncing:'雲端同步中…',cloudSynced:'雲端已同步',readingCloud:'正在讀取雲端資料…',readFailed:'讀取失敗',
+tabInventory:'庫存',tabEvents:'賽事',tabEntry:'使用/檢查',tabReport:'報表',tabSearch:'查詢',tabSettings:'資料/設定',
+hInventory:'輪胎庫存',hEvents:'賽事 / 試車',hEntry:'使用記錄 / 賽後檢查',hReport:'賽事輪胎履歷表',hSearch:'輪胎檢索查詢',hSettings:'資料 / 設定',
+fiaId:'FIA編號',fiaPlaceholder:'FIA編號',scan:'掃碼',image:'圖片',lifeNo:'標記 LIFE NO.',lifePlaceholder:'如 6-R5-03',brand:'品牌',brandPlaceholder:'輸入搜尋或手動新增',model:'型號',modelPlaceholder:'如 ECSTA S700',type:'類型',size:'尺寸',sizePlaceholder:'如 27/65/18',initKm:'初始里程 km',location:'庫位',locationPlaceholder:'行—列 如 3—1',status:'狀態',photo:'照片',saveTyre:'儲存輪胎',clear:'清空',
+tySlick:'乾胎',tyWet:'雨胎',stInStock:'在庫',stMounted:'已裝',stScrapped:'已報廢',
+batchSelected:'已選輪胎',batchSelectedEvent:'已選賽事',batchSelectedUsage:'已選使用記錄',batchSelectedInsp:'已選檢查記錄',batchField:'批次修改欄位',batchNewValue:'新值',batchTyrePlaceholder:'狀態填 在庫/已裝/已報廢；類型填 乾胎/雨胎',batchEdit:'批次編輯選中',batchDelete:'批次刪除選中',
+eventName:'賽事名稱',eventNamePlaceholder:'如 紹興R6',date:'日期',circuit:'賽道',circuitPlaceholder:'輸入搜尋，如 珠海',circuitLength:'賽道長度 km',autoFill:'自動填入',carNo:'車號',driver:'車手',driverPlaceholder:'車手姓名',engineer:'工程師',engineerPlaceholder:'工程師',addEvent:'新增賽事',
+usageRecord:'使用記錄',event:'賽事',searchTyre:'搜尋輪胎',searchTyrePlaceholder:'FIA/標記/狀態篩選',tyre:'輪胎',session:'節次（可手動輸入）',sessionPlaceholder:'FP1 / Q1 / 自訂',sessionShort:'節次',position:'輪位',laps:'圈數',note:'備註',optional:'可選',saveUsage:'儲存使用',
+inspection:'賽後檢查',wear:'磨損 mm',pressure:'胎壓',temp:'溫度',damage:'損傷/修補',damagePlaceholder:'無 / 補胎',action:'動作',inspPhoto:'檢查照片',saveInspection:'儲存檢查',
+reportSelectEvent:'選擇賽事',generateReport:'產生報表',printPdf:'列印 / 存PDF',exportCsv:'匯出CSV',
+searchKeyword:'關鍵字',searchKeywordPlaceholder:'FIA / 標記 / 品牌 / 庫位',eventNameSearch:'賽事名稱',allEvents:'全部賽事',all:'全部',search:'查詢',reset:'重設',
+teamInfo:'車隊資訊',teamName:'車隊名稱',teamNamePlaceholder:'車隊名稱',teamLogo:'車隊LOGO',logoSize:'LOGO大小(px)',saveSettings:'儲存設定',removeLogo:'移除LOGO',
+dataBackup:'資料備份',backupHint:'資料已在雲端。仍建議定期匯出 JSON 檔案到網盤，作為額外備份。',exportJson:'匯出JSON備份',
+importTyres:'批次匯入輪胎',importTyresHint:'CSV/貼上文字，第一行表頭：FIA編號,標記,品牌,型號,類型,尺寸,初始里程,庫位,狀態。相同標記會更新。支援 UTF-8 和 GBK/ANSI CSV。',downloadTemplate:'下載範本',chooseCsv:'選擇CSV檔案',pasteCsv:'也可貼上CSV文字...',importTyresBtn:'匯入輪胎',
+importEvents:'批次匯入賽事',importEventsHint:'表頭：賽事名稱,日期,賽道,賽道長度,車號,車手,工程師。',importEventsBtn:'匯入賽事',
+dbTitle:'資料庫（品牌 / 賽道 / 型號 / 尺寸 / 節次）',addBrand:'新增品牌',addCircuit:'新增賽道',lengthKm:'長度km',addModel:'新增型號',addSize:'新增尺寸',addSession:'新增節次',
+emptyTyres:'還沒有輪胎，請在上方新增，或到「資料/設定」批次匯入。',emptyEvents:'還沒有賽事，請在上方新增，或到「資料/設定」批次匯入。',emptyUsages:'該賽事還沒有使用記錄',emptyInsps:'該賽事還沒有檢查記錄',emptySearch:'沒有符合條件的輪胎',noMatch:'無匹配',pleaseCreateEvent:'請先建立賽事',pleaseAddTyre:'請先新增輪胎',
+total:'總數',inStock:'在庫',mounted:'已裝',scrapped:'已報廢',selectedN:'已選 {n} 條',
+confirmDeleteTyre:'刪除該輪胎及其使用/檢查記錄？',confirmDeleteEvent:'刪除該賽事及其使用/檢查記錄？',confirmDeleteUsage:'刪除該條使用記錄？',confirmDeleteInsp:'刪除該條檢查記錄？',confirmBatchDeleteTyres:'刪除選中的 {n} 條輪胎及其使用/檢查記錄？',confirmBatchEditTyres:'批次修改選中的 {n} 條輪胎？',confirmBatchDeleteEvents:'刪除選中的 {n} 場賽事及其記錄？',confirmBatchEditEvents:'批次修改選中的 {n} 場賽事？',confirmBatchDeleteUsages:'刪除選中的 {n} 條使用記錄？',confirmBatchEditUsages:'批次修改選中的 {n} 條使用記錄？',confirmBatchDeleteInsps:'刪除選中的 {n} 條檢查記錄，並恢復對應輪胎狀態？',
+pleaseSelect:'請先勾選',fillValue:'請填寫新值',invalidType:'類型只能填 乾胎 或 雨胎',invalidStatus:'狀態只能填 在庫/已裝/已報廢',savedTyre:'輪胎已儲存',deleted:'已刪除',saveFailed:'儲存失敗：',deleteFailed:'刪除失敗：',batchDeleted:'已批次刪除',batchEdited:'已批次修改',saving:'正在儲存…',saveTyreFailed:'儲存失敗',pleaseLife:'請填寫標記 LIFE NO.',pleaseEventName:'請填寫賽事名稱',eventAdded:'賽事已新增',addFailed:'新增失敗：',pleaseEventTyre:'請選擇賽事和輪胎',pleaseSession:'請填寫節次',pleaseLaps:'請填寫圈數',usageSaved:'使用記錄已儲存',inspSaved:'檢查已儲存',pleaseCsv:'請貼上或上傳CSV',dataTooShort:'資料不足',importOk:'匯入成功：',importFailed:'匯入失敗：',garbled:'文字疑似亂碼，請重新上傳CSV，或把Excel另存為“CSV UTF-8”',fileRead:'檔案已讀取，請點擊匯入按鈕',fileReadFailed:'讀取檔案失敗：',cloudNotConnected:'雲端未連線',loginFailed:'登入失敗：',loginError:'登入異常：',cloudConnectFailed:'雲端連線失敗：',readLoginFailed:'讀取登入狀態失敗：',noValidData:'沒有有效資料',tyreSaved:'輪胎已儲存',eventSaved:'賽事已新增',usageSavedShort:'使用記錄已儲存',checkSaved:'檢查已儲存',pdfGenerating:'正在產生PDF，請稍候…',pdfDone:'PDF已產生',pdfFailed:'PDF產生失敗：',allowPopup:'請允許彈窗後重試，或用電腦列印',exported:'已匯出備份檔案',added:'已新增',circuitAdded:'賽道已新增',settingsSaved:'設定已儲存',logoSaved:'LOGO已儲存',logoRemoved:'LOGO已移除',uploadFailed:'上傳失敗：',scanLibMissing:'識別庫未載入，請聯網後重試或用「圖片」識別/手動輸入',cameraFail:'攝像頭開啟失敗：',recognized:'識別成功：',notRecognized:'未識別到條碼，請手動輸入',recognizeFail:'識別失敗：',reportGenerated:'已產生報表',pleaseGenerate:'請先產生報表',
+reportTitle:'TYRES - HISTORY',reportDate:'DATE',reportCircuit:'CIRCUIT',reportLength:'CIRCUIT LENGTH',reportEngineer:'ENGINEER',reportDriver:'DRIVER',reportCar:'CAR NUMBER',reportLife:'LIFE NO.',reportPre:'PRE EVENT TOTAL',reportFia:'FIA ID',reportCompound:'COMPOUND',reportEventTotal:'EVENT TOTAL LAPS',reportKms:'KMS',reportTotalKm:'TOTAL KM',reportAction:'ACTION',reportSlick:'SLICK',reportWet:'WET',reportLaps:'LAPS',reportPos:'POS'
+},
+'en':{
+appTitle:'Team Tyre Manager · Cloud',loginTitle:'Team Tyre Manager',loginDesc:'Enter the shared team account. The account is created by admin in Supabase.',email:'Email',password:'Password',passwordPlaceholder:'Shared password',login:'Login',loginHint:'First time: create a shared user in Supabase → Authentication → Users and disable public sign-up. Do not use .local / .test emails.',logout:'Logout',cloudSyncing:'Syncing…',cloudSynced:'Cloud synced',readingCloud:'Loading cloud data…',readFailed:'Load failed',
+tabInventory:'Inventory',tabEvents:'Events',tabEntry:'Usage / Check',tabReport:'Report',tabSearch:'Search',tabSettings:'Data / Settings',
+hInventory:'Tyre Inventory',hEvents:'Events / Tests',hEntry:'Usage Records / Post-session Check',hReport:'Tyre History Report',hSearch:'Tyre Search',hSettings:'Data / Settings',
+fiaId:'FIA ID',fiaPlaceholder:'FIA ID',scan:'Scan',image:'Image',lifeNo:'LIFE NO.',lifePlaceholder:'e.g. 6-R5-03',brand:'Brand',brandPlaceholder:'Search or add manually',model:'Model',modelPlaceholder:'e.g. ECSTA S700',type:'Type',size:'Size',sizePlaceholder:'e.g. 27/65/18',initKm:'Initial km',location:'Location',locationPlaceholder:'Row-Column e.g. 3-1',status:'Status',photo:'Photo',saveTyre:'Save Tyre',clear:'Clear',
+tySlick:'Slick',tyWet:'Wet',stInStock:'In Stock',stMounted:'Mounted',stScrapped:'Scrapped',
+batchSelected:'Selected Tyres',batchSelectedEvent:'Selected Events',batchSelectedUsage:'Selected Usage Records',batchSelectedInsp:'Selected Check Records',batchField:'Batch Field',batchNewValue:'New Value',batchTyrePlaceholder:'Status: In Stock/Mounted/Scrapped; Type: Slick/Wet',batchEdit:'Batch Edit',batchDelete:'Batch Delete',
+eventName:'Event Name',eventNamePlaceholder:'e.g. Shaoxing R6',date:'Date',circuit:'Circuit',circuitPlaceholder:'Search, e.g. Zhuhai',circuitLength:'Circuit Length km',autoFill:'Auto fill',carNo:'Car No.',driver:'Driver',driverPlaceholder:'Driver name',engineer:'Engineer',engineerPlaceholder:'Engineer',addEvent:'Add Event',
+usageRecord:'Usage Record',event:'Event',searchTyre:'Search Tyre',searchTyrePlaceholder:'Filter FIA/LIFE/status',tyre:'Tyre',session:'Session (manual input allowed)',sessionPlaceholder:'FP1 / Q1 / Custom',sessionShort:'Session',position:'Position',laps:'Laps',note:'Note',optional:'Optional',saveUsage:'Save Usage',
+inspection:'Post-session Check',wear:'Wear mm',pressure:'Pressure',temp:'Temp',damage:'Damage/Repair',damagePlaceholder:'None / Repair',action:'Action',inspPhoto:'Check Photo',saveInspection:'Save Check',
+reportSelectEvent:'Select Event',generateReport:'Generate Report',printPdf:'Print / Save PDF',exportCsv:'Export CSV',
+searchKeyword:'Keyword',searchKeywordPlaceholder:'FIA / LIFE / Brand / Location',eventNameSearch:'Event',allEvents:'All Events',all:'All',search:'Search',reset:'Reset',
+teamInfo:'Team Info',teamName:'Team Name',teamNamePlaceholder:'Team Name',teamLogo:'Team LOGO',logoSize:'LOGO size(px)',saveSettings:'Save Settings',removeLogo:'Remove LOGO',
+dataBackup:'Data Backup',backupHint:'Data is in the cloud. Still export JSON regularly as an extra backup.',exportJson:'Export JSON Backup',
+importTyres:'Batch Import Tyres',importTyresHint:'CSV/paste text. Header: FIA, LIFE NO, Brand, Model, Type, Size, Initial km, Location, Status. Same LIFE NO updates. Supports UTF-8 and GBK/ANSI CSV.',downloadTemplate:'Download Template',chooseCsv:'Choose CSV',pasteCsv:'Or paste CSV text...',importTyresBtn:'Import Tyres',
+importEvents:'Batch Import Events',importEventsHint:'Header: Event Name, Date, Circuit, Circuit Length, Car No., Driver, Engineer.',importEventsBtn:'Import Events',
+dbTitle:'Database (Brand / Circuit / Model / Size / Session)',addBrand:'Add Brand',addCircuit:'Add Circuit',lengthKm:'Length km',addModel:'Add Model',addSize:'Add Size',addSession:'Add Session',
+emptyTyres:'No tyres yet. Add above or batch import in Data/Settings.',emptyEvents:'No events yet. Add above or batch import in Data/Settings.',emptyUsages:'No usage records for this event',emptyInsps:'No check records for this event',emptySearch:'No matching tyres',noMatch:'No match',pleaseCreateEvent:'Please create an event first',pleaseAddTyre:'Please add a tyre first',
+total:'Total',inStock:'In Stock',mounted:'Mounted',scrapped:'Scrapped',selectedN:'Selected {n}',
+confirmDeleteTyre:'Delete this tyre and its usage/check records?',confirmDeleteEvent:'Delete this event and its records?',confirmDeleteUsage:'Delete this usage record?',confirmDeleteInsp:'Delete this check record?',confirmBatchDeleteTyres:'Delete {n} selected tyres and their records?',confirmBatchEditTyres:'Batch edit {n} selected tyres?',confirmBatchDeleteEvents:'Delete {n} selected events and their records?',confirmBatchEditEvents:'Batch edit {n} selected events?',confirmBatchDeleteUsages:'Delete {n} selected usage records?',confirmBatchEditUsages:'Batch edit {n} selected usage records?',confirmBatchDeleteInsps:'Delete {n} selected check records and restore tyre status?',
+pleaseSelect:'Please select first',fillValue:'Please enter new value',invalidType:'Type must be Slick or Wet',invalidStatus:'Status must be In Stock/Mounted/Scrapped',savedTyre:'Tyre saved',deleted:'Deleted',saveFailed:'Save failed: ',deleteFailed:'Delete failed: ',batchDeleted:'Batch deleted',batchEdited:'Batch edited',saving:'Saving…',saveTyreFailed:'Save failed',pleaseLife:'Please enter LIFE NO.',pleaseEventName:'Please enter event name',eventAdded:'Event added',addFailed:'Add failed: ',pleaseEventTyre:'Please select event and tyre',pleaseSession:'Please enter session',pleaseLaps:'Please enter laps',usageSaved:'Usage saved',inspSaved:'Check saved',pleaseCsv:'Please paste or upload CSV',dataTooShort:'Not enough data',importOk:'Imported: ',importFailed:'Import failed: ',garbled:'Text looks garbled. Re-upload CSV or save Excel as "CSV UTF-8".',fileRead:'File loaded, click import',fileReadFailed:'Read file failed: ',cloudNotConnected:'Cloud not connected',loginFailed:'Login failed: ',loginError:'Login error: ',cloudConnectFailed:'Cloud connection failed: ',readLoginFailed:'Read login state failed: ',noValidData:'No valid data',tyreSaved:'Tyre saved',eventSaved:'Event added',usageSavedShort:'Usage saved',checkSaved:'Check saved',pdfGenerating:'Generating PDF…',pdfDone:'PDF generated',pdfFailed:'PDF failed: ',allowPopup:'Allow pop-up and retry, or print on PC',exported:'Backup exported',added:'Added',circuitAdded:'Circuit added',settingsSaved:'Settings saved',logoSaved:'LOGO saved',logoRemoved:'LOGO removed',uploadFailed:'Upload failed: ',scanLibMissing:'Scanner library not loaded. Check network or use Image/manual input',cameraFail:'Camera failed: ',recognized:'Recognized: ',notRecognized:'No barcode found, enter manually',recognizeFail:'Recognize failed: ',reportGenerated:'Report generated',pleaseGenerate:'Generate report first',
+reportTitle:'TYRES - HISTORY',reportDate:'DATE',reportCircuit:'CIRCUIT',reportLength:'CIRCUIT LENGTH',reportEngineer:'ENGINEER',reportDriver:'DRIVER',reportCar:'CAR NUMBER',reportLife:'LIFE NO.',reportPre:'PRE EVENT TOTAL',reportFia:'FIA ID',reportCompound:'COMPOUND',reportEventTotal:'EVENT TOTAL LAPS',reportKms:'KMS',reportTotalKm:'TOTAL KM',reportAction:'ACTION',reportSlick:'SLICK',reportWet:'WET',reportLaps:'LAPS',reportPos:'POS'
+}};
+
+function t(k,vars){
+  let s=(I18N[lang]&&I18N[lang][k])||k;
+  if(vars)for(const key in vars)s=s.replace(new RegExp('\\{'+key+'\\}','g'),vars[key]);
+  return s;
+}
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.title=t('appTitle');
+  document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n)});
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{el.placeholder=t(el.dataset.i18nPlaceholder)});
+  const sel=$('langSelect');if(sel)sel.value=lang;
+  renderAll();
+}
+function setLang(v){lang=v;localStorage.setItem('tyre_lang',lang);applyLang();}
+
+let sb=null,sbInitError='';
+try{if(!window.supabase)throw new Error('Supabase SDK not loaded');sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY)}catch(e){sbInitError=e&&e.message?e.message:'init failed'}
 
 let state={tyres:[],events:[],usages:[],inspections:[],config:defaultConfig()};
-let editingTyreId=null;
-let tyrePhotoFile=null;
-let tyrePhotoUrl='';
-let inspPhotoFile=null;
-let html5QrCode=null;
-let scanOverlay=null;
-
-const selectedTyres=new Set();
-const selectedEvents=new Set();
-const selectedUsages=new Set();
-const selectedInsps=new Set();
+let editingTyreId=null,tyrePhotoFile=null,tyrePhotoUrl='',inspPhotoFile=null,html5QrCode=null,scanOverlay=null;
+const selectedTyres=new Set(),selectedEvents=new Set(),selectedUsages=new Set(),selectedInsps=new Set();
 
 function $(id){return document.getElementById(id)}
 function esc(s){if(s===null||s===undefined)return '';return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
 let toastTimer;
-function toast(msg,type){const t=$('toast');t.textContent=msg;t.className='toast show '+(type||'');clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.className='toast'},3200)}
-function setStatus(t){const el=$('saveStatus');if(el)el.textContent=t}
+function toast(msg,type){const el=$('toast');el.textContent=msg;el.className='toast show '+(type||'');clearTimeout(toastTimer);toastTimer=setTimeout(()=>{el.className='toast'},3200)}
+function setStatus(txt){const el=$('saveStatus');if(el)el.textContent=txt}
 
 function defaultConfig(){return{
 brands:['米其林（MICHELIN）','倍耐力（Pirelli）','锦湖（KUMHO）','马牌（Continental）','普利司通（Bridgestone）','邓禄普（Dunlop）','韩泰（Hankook）'],
@@ -467,312 +520,257 @@ settings:Object.assign({},d.settings,c.settings||{})
 }}
 
 async function doLogin(){
-  if(!sb){$('loginMsg').textContent='云端连接失败：'+(sbInitError||'请刷新页面或检查网络');return}
-  const email=$('loginEmail').value.trim();
-  const password=$('loginPassword').value;
+  if(!sb){$('loginMsg').textContent=t('cloudConnectFailed')+(sbInitError||'');return}
+  const email=$('loginEmail').value.trim(),password=$('loginPassword').value;
   $('loginMsg').textContent='';
-  if(!email||!password){$('loginMsg').textContent='请输入邮箱和密码';return}
+  if(!email||!password){$('loginMsg').textContent=t('email')+' / '+t('password');return}
   try{
     const {error}=await sb.auth.signInWithPassword({email,password});
-    if(error){$('loginMsg').textContent='登录失败：'+error.message;return}
+    if(error){$('loginMsg').textContent=t('loginFailed')+error.message;return}
     await enterApp();
-  }catch(e){$('loginMsg').textContent='登录异常：'+(e&&e.message?e.message:'未知错误')}
+  }catch(e){$('loginMsg').textContent=t('loginError')+(e&&e.message?e.message:'')}
 }
 async function doLogout(){try{if(sb)await sb.auth.signOut()}catch(e){}showLogin()}
 function showLogin(){$('loginScreen').style.display='flex';$('app').style.display='none'}
 function showApp(){$('loginScreen').style.display='none';$('app').style.display='block'}
 async function enterApp(){
-  showApp();setStatus('正在读取云端数据…');
-  try{await loadAll();renderAll();setStatus('云端已同步')}
-  catch(e){setStatus('读取失败');toast('读取云端失败：'+(e&&e.message?e.message:e),'warn')}
+  showApp();setStatus(t('readingCloud'));
+  try{await loadAll();renderAll();setStatus(t('cloudSynced'))}
+  catch(e){setStatus(t('readFailed'));toast(t('readFailed')+': '+(e&&e.message?e.message:e),'warn')}
 }
 async function loadAll(){
-  const [t,e,u,i,c]=await Promise.all([
+  const [t1,e1,u1,i1,c1]=await Promise.all([
     sb.from('tyres').select('*').order('created_at',{ascending:false}),
     sb.from('events').select('*').order('event_date',{ascending:false}),
     sb.from('usages').select('*').order('created_at',{ascending:true}),
     sb.from('inspections').select('*').order('created_at',{ascending:true}),
     sb.from('app_config').select('*').eq('id','main').maybeSingle()
   ]);
-  if(t.error)throw t.error;if(e.error)throw e.error;if(u.error)throw u.error;if(i.error)throw i.error;if(c.error)throw c.error;
-  state.tyres=t.data||[];state.events=e.data||[];state.usages=u.data||[];state.inspections=i.data||[];
-  if(c.data&&c.data.data)state.config=mergeConfig(c.data.data);
+  if(t1.error)throw t1.error;if(e1.error)throw e1.error;if(u1.error)throw u1.error;if(i1.error)throw i1.error;if(c1.error)throw c1.error;
+  state.tyres=t1.data||[];state.events=e1.data||[];state.usages=u1.data||[];state.inspections=i1.data||[];
+  if(c1.data&&c1.data.data)state.config=mergeConfig(c1.data.data);
   else{state.config=defaultConfig();await saveConfig()}
 }
-async function saveConfig(){
-  const {error}=await sb.from('app_config').upsert({id:'main',data:state.config,updated_at:new Date().toISOString()});
-  if(error)throw error;
-}
+async function saveConfig(){const {error}=await sb.from('app_config').upsert({id:'main',data:state.config,updated_at:new Date().toISOString()});if(error)throw error}
 function bindTabs(){document.querySelectorAll('.tab').forEach(b=>{b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));const sec=$('sec-'+b.dataset.tab);if(sec)sec.classList.add('active');window.scrollTo({top:0})}})}
 function switchTab(name){const b=document.querySelector('.tab[data-tab="'+name+'"]');if(b)b.click()}
 
 function updateBatchUI(){
-  const set=(id,n)=>{const el=$(id);if(el)el.textContent='已选 '+n+' 条'};
-  set('tyreSelCount',selectedTyres.size);
-  set('eventSelCount',selectedEvents.size);
-  set('usageSelCount',selectedUsages.size);
-  set('inspSelCount',selectedInsps.size);
+  const set=(id,n)=>{const el=$(id);if(el)el.textContent=t('selectedN',{n})};
+  set('tyreSelCount',selectedTyres.size);set('eventSelCount',selectedEvents.size);set('usageSelCount',selectedUsages.size);set('inspSelCount',selectedInsps.size);
 }
-function tyreCurrentKm(id){const t=state.tyres.find(x=>x.id===id);if(!t)return 0;let km=Number(t.initial_km)||0;state.usages.filter(u=>u.tyre_id===id).forEach(u=>{km+=Number(u.km)||0});return km}
+function labelStatus(s){return s==='在库'?t('stInStock'):s==='已装'?t('stMounted'):s==='已报废'?t('stScrapped'):s}
+function labelType(s){return s==='干胎'?t('tySlick'):s==='雨胎'?t('tyWet'):s}
+function tyreCurrentKm(id){const tyre=state.tyres.find(x=>x.id===id);if(!tyre)return 0;let km=Number(tyre.initial_km)||0;state.usages.filter(u=>u.tyre_id===id).forEach(u=>{km+=Number(u.km)||0});return km}
 function statusClass(s){if(s==='在库')return 'ok';if(s==='已装')return 'warn';if(s==='已报废')return 'dead';return 'gray'}
 
 function renderAll(){renderDatalists();renderInventory();renderStat();renderEvents();fillSelects();renderUsages();renderInspections();renderDbChips();applySettings();updateBatchUI()}
 
 function renderInventory(){
   const el=$('tyreList');
-  if(!state.tyres.length){el.innerHTML='<div class="empty">还没有轮胎，请在上方添加，或到「数据/设置」批量导入。</div>';updateBatchUI();return}
-  let h='<table><thead><tr><th><input type="checkbox" onclick="toggleAllTyres(this.checked)"></th><th>照片</th><th>FIA编号</th><th>标记</th><th>品牌</th><th>型号</th><th>类型</th><th>尺寸</th><th>初始km</th><th>当前km</th><th>库位</th><th>状态</th><th>操作</th></tr></thead><tbody>';
-  state.tyres.forEach(t=>{
-    const km=tyreCurrentKm(t.id);
-    const checked=selectedTyres.has(t.id)?'checked':'';
-    h+='<tr>'+
-      '<td><input type="checkbox" '+checked+' onclick="toggleTyreSelect(\''+t.id+'\',this.checked)"></td>'+
-      '<td>'+(t.photo_url?'<img class="thumb" src="'+t.photo_url+'" onclick="window.open(\''+t.photo_url+'\')">':'-')+'</td>'+
-      '<td>'+esc(t.fia_id)+'</td>'+
-      '<td><b>'+esc(t.life_no)+'</b></td>'+
-      '<td>'+esc(t.brand)+'</td>'+
-      '<td>'+esc(t.model)+'</td>'+
-      '<td>'+esc(t.type)+'</td>'+
-      '<td>'+esc(t.size)+'</td>'+
-      '<td>'+(t.initial_km||0)+'</td>'+
-      '<td>'+Math.round(km)+'</td>'+
-      '<td>'+esc(t.location)+'</td>'+
-      '<td><span class="pill '+statusClass(t.status)+'">'+esc(t.status)+'</span></td>'+
-      '<td><button class="btn-xs" onclick="editTyre(\''+t.id+'\')">编辑</button> <button class="btn-xs btn-ghost" onclick="delTyre(\''+t.id+'\')">删除</button></td>'+
-    '</tr>';
+  if(!state.tyres.length){el.innerHTML='<div class="empty">'+esc(t('emptyTyres'))+'</div>';updateBatchUI();return}
+  let h='<table><thead><tr><th><input type="checkbox" onclick="toggleAllTyres(this.checked)"></th><th>'+esc(t('photo'))+'</th><th>'+esc(t('fiaId'))+'</th><th>'+esc(t('lifeNo'))+'</th><th>'+esc(t('brand'))+'</th><th>'+esc(t('model'))+'</th><th>'+esc(t('type'))+'</th><th>'+esc(t('size'))+'</th><th>'+esc(t('initKm'))+'</th><th>'+esc(t('location'))+'</th><th>'+esc(t('status'))+'</th><th></th></tr></thead><tbody>';
+  state.tyres.forEach(tyre=>{
+    const km=tyreCurrentKm(tyre.id),checked=selectedTyres.has(tyre.id)?'checked':'';
+    h+='<tr><td><input type="checkbox" '+checked+' onclick="toggleTyreSelect(\''+tyre.id+'\',this.checked)"></td>'+
+      '<td>'+(tyre.photo_url?'<img class="thumb" src="'+tyre.photo_url+'" onclick="window.open(\''+tyre.photo_url+'\')">':'-')+'</td>'+
+      '<td>'+esc(tyre.fia_id)+'</td><td><b>'+esc(tyre.life_no)+'</b></td><td>'+esc(tyre.brand)+'</td><td>'+esc(tyre.model)+'</td><td>'+esc(labelType(tyre.type))+'</td><td>'+esc(tyre.size)+'</td><td>'+(tyre.initial_km||0)+'</td><td>'+Math.round(km)+'</td><td>'+esc(tyre.location)+'</td><td><span class="pill '+statusClass(tyre.status)+'">'+esc(labelStatus(tyre.status))+'</span></td>'+
+      '<td><button class="btn-xs" onclick="editTyre(\''+tyre.id+'\')">'+esc(t('batchEdit'))+'</button> <button class="btn-xs btn-ghost" onclick="delTyre(\''+tyre.id+'\')">'+esc(t('batchDelete'))+'</button></td></tr>';
   });
   el.innerHTML=h+'</tbody></table>';updateBatchUI();
 }
-function renderStat(){const c={};state.tyres.forEach(t=>{c[t.status]=(c[t.status]||0)+1});$('invStat').innerHTML='<span class="chip">总数 '+state.tyres.length+'</span><span class="chip">在库 '+(c['在库']||0)+'</span><span class="chip">已装 '+(c['已装']||0)+'</span><span class="chip">已报废 '+(c['已报废']||0)+'</span>'}
+function renderStat(){const c={};state.tyres.forEach(tyre=>{c[tyre.status]=(c[tyre.status]||0)+1});$('invStat').innerHTML='<span class="chip">'+esc(t('total'))+' '+state.tyres.length+'</span><span class="chip">'+esc(t('inStock'))+' '+(c['在库']||0)+'</span><span class="chip">'+esc(t('mounted'))+' '+(c['已装']||0)+'</span><span class="chip">'+esc(t('scrapped'))+' '+(c['已报废']||0)+'</span>'}
 function clearTyreForm(){editingTyreId=null;tyrePhotoFile=null;tyrePhotoUrl='';['fia','life','brand','model','size','initKm','loc'].forEach(id=>{$(id).value=''});$('type').value='干胎';$('status').value='在库';$('photo').value=''}
 function onTyrePhotoChange(input){tyrePhotoFile=input.files&&input.files[0]?input.files[0]:null}
 async function saveTyre(){
-  if(!sb){toast('云端未连接','warn');return}
-  const lifeNo=$('life').value.trim();if(!lifeNo){toast('请填写标记 LIFE NO.','warn');return}
-  setStatus('正在保存…');
+  if(!sb){toast(t('cloudNotConnected'),'warn');return}
+  const lifeNo=$('life').value.trim();if(!lifeNo){toast(t('pleaseLife'),'warn');return}
+  setStatus(t('saving'));
   try{
     let photoUrl=tyrePhotoUrl;if(tyrePhotoFile)photoUrl=await uploadImage(tyrePhotoFile,'tyres');
     const row={fia_id:$('fia').value.trim(),life_no:lifeNo,brand:$('brand').value.trim(),model:$('model').value.trim(),type:$('type').value,size:$('size').value.trim(),initial_km:Number($('initKm').value)||0,location:$('loc').value.trim(),status:$('status').value,photo_url:photoUrl,updated_at:new Date().toISOString()};
     let error;if(editingTyreId)({error}=await sb.from('tyres').update(row).eq('id',editingTyreId));else({error}=await sb.from('tyres').insert(row));
-    if(error)throw error;toast('轮胎已保存');clearTyreForm();await loadAll();renderAll();setStatus('云端已同步');
-  }catch(e){setStatus('保存失败');toast('保存失败：'+(e&&e.message?e.message:e),'warn')}
+    if(error)throw error;toast(t('savedTyre'));clearTyreForm();await loadAll();renderAll();setStatus(t('cloudSynced'));
+  }catch(e){setStatus(t('saveTyreFailed'));toast(t('saveFailed')+(e&&e.message?e.message:e),'warn')}
 }
-function editTyre(id){const t=state.tyres.find(x=>x.id===id);if(!t)return;editingTyreId=id;tyrePhotoFile=null;tyrePhotoUrl=t.photo_url||'';$('fia').value=t.fia_id||'';$('life').value=t.life_no||'';$('brand').value=t.brand||'';$('model').value=t.model||'';$('type').value=t.type||'干胎';$('size').value=t.size||'';$('initKm').value=t.initial_km||0;$('loc').value=t.location||'';$('status').value=t.status||'在库';switchTab('inventory');window.scrollTo({top:0})}
-async function delTyre(id){if(!confirm('删除该轮胎及其使用/检查记录？'))return;try{const {error}=await sb.from('tyres').delete().eq('id',id);if(error)throw error;toast('已删除');await loadAll();renderAll()}catch(e){toast('删除失败：'+(e&&e.message?e.message:e),'warn')}}
+function editTyre(id){const tyre=state.tyres.find(x=>x.id===id);if(!tyre)return;editingTyreId=id;tyrePhotoFile=null;tyrePhotoUrl=tyre.photo_url||'';$('fia').value=tyre.fia_id||'';$('life').value=tyre.life_no||'';$('brand').value=tyre.brand||'';$('model').value=tyre.model||'';$('type').value=tyre.type||'干胎';$('size').value=tyre.size||'';$('initKm').value=tyre.initial_km||0;$('loc').value=tyre.location||'';$('status').value=tyre.status||'在库';switchTab('inventory');window.scrollTo({top:0})}
+async function delTyre(id){if(!confirm(t('confirmDeleteTyre')))return;try{const {error}=await sb.from('tyres').delete().eq('id',id);if(error)throw error;toast(t('deleted'));await loadAll();renderAll()}catch(e){toast(t('deleteFailed')+(e&&e.message?e.message:e),'warn')}}
 
-async function compressToBlob(file,max,q){max=max||1600;q=q||0.8;return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');let w=img.width,h=img.height;if(w>max||h>max){if(w>h){h=h*max/w;w=max}else{w=w*max/h;h=max}}c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);c.toBlob(b=>b?resolve(b):reject(new Error('压缩失败')),'image/jpeg',q)};img.onerror=()=>reject(new Error('图片加载失败'));img.src=URL.createObjectURL(file)})}
+async function compressToBlob(file,max,q){max=max||1600;q=q||0.8;return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');let w=img.width,h=img.height;if(w>max||h>max){if(w>h){h=h*max/w;w=max}else{w=w*max/h;h=max}}c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);c.toBlob(b=>b?resolve(b):reject(new Error('compress failed')),'image/jpeg',q)};img.onerror=()=>reject(new Error('image failed'));img.src=URL.createObjectURL(file)})}
 async function uploadImage(file,folder){const blob=await compressToBlob(file,1600,0.8);const path=folder+'/'+Date.now()+'_'+Math.random().toString(36).slice(2)+'.jpg';const {error}=await sb.storage.from(BUCKET).upload(path,blob,{contentType:'image/jpeg',upsert:false});if(error)throw error;const {data}=sb.storage.from(BUCKET).getPublicUrl(path);return data.publicUrl}
 
 function renderEvents(){
   const el=$('eventList');
-  if(!state.events.length){el.innerHTML='<div class="empty">还没有赛事，请在上方新增，或到「数据/设置」批量导入。</div>';updateBatchUI();return}
-  let h='<table><thead><tr><th><input type="checkbox" onclick="toggleAllEvents(this.checked)"></th><th>赛事</th><th>日期</th><th>赛道</th><th>长度km</th><th>车号</th><th>车手</th><th>工程师</th><th>操作</th></tr></thead><tbody>';
-  state.events.forEach(e=>{const checked=selectedEvents.has(e.id)?'checked':'';h+='<tr>'+
-    '<td><input type="checkbox" '+checked+' onclick="toggleEventSelect(\''+e.id+'\',this.checked)"></td>'+
-    '<td><b>'+esc(e.name)+'</b></td><td>'+esc(e.event_date)+'</td><td>'+esc(e.circuit)+'</td><td>'+(e.circuit_length||'')+'</td><td>'+esc(e.car_no)+'</td><td>'+esc(e.driver)+'</td><td>'+esc(e.engineer)+'</td>'+
-    '<td><button class="btn-xs btn-ghost" onclick="delEvent(\''+e.id+'\')">删除</button></td></tr>'});
+  if(!state.events.length){el.innerHTML='<div class="empty">'+esc(t('emptyEvents'))+'</div>';updateBatchUI();return}
+  let h='<table><thead><tr><th><input type="checkbox" onclick="toggleAllEvents(this.checked)"></th><th>'+esc(t('eventName'))+'</th><th>'+esc(t('date'))+'</th><th>'+esc(t('circuit'))+'</th><th>'+esc(t('circuitLength'))+'</th><th>'+esc(t('carNo'))+'</th><th>'+esc(t('driver'))+'</th><th>'+esc(t('engineer'))+'</th><th></th></tr></thead><tbody>';
+  state.events.forEach(ev=>{const checked=selectedEvents.has(ev.id)?'checked':'';h+='<tr><td><input type="checkbox" '+checked+' onclick="toggleEventSelect(\''+ev.id+'\',this.checked)"></td><td><b>'+esc(ev.name)+'</b></td><td>'+esc(ev.event_date)+'</td><td>'+esc(ev.circuit)+'</td><td>'+(ev.circuit_length||'')+'</td><td>'+esc(ev.car_no)+'</td><td>'+esc(ev.driver)+'</td><td>'+esc(ev.engineer)+'</td><td><button class="btn-xs btn-ghost" onclick="delEvent(\''+ev.id+'\')">'+esc(t('batchDelete'))+'</button></td></tr>'});
   el.innerHTML=h+'</tbody></table>';updateBatchUI();
 }
 function onCircuitInput(){const v=$('evCircuit').value.trim();const c=state.config.circuits.find(x=>x.name===v);if(c&&c.length)$('evLen').value=c.length}
 async function addEvent(){
-  if(!sb){toast('云端未连接','warn');return}
-  const name=$('evName').value.trim();if(!name){toast('请填写赛事名称','warn');return}
+  if(!sb){toast(t('cloudNotConnected'),'warn');return}
+  const name=$('evName').value.trim();if(!name){toast(t('pleaseEventName'),'warn');return}
   const circuit=$('evCircuit').value.trim(),length=Number($('evLen').value)||0;
   try{
     const {error}=await sb.from('events').insert({name,event_date:$('evDate').value||null,circuit,circuit_length:length,car_no:$('evCar').value.trim(),driver:$('evDriver').value.trim(),engineer:$('evEngineer').value.trim()});
     if(error)throw error;
     if(circuit&&!state.config.circuits.some(c=>c.name===circuit)){state.config.circuits.push({name:circuit,length});await saveConfig()}
-    toast('赛事已新增');['evName','evCircuit','evLen','evCar','evDriver','evEngineer'].forEach(id=>{$(id).value=''});await loadAll();renderAll();
-  }catch(e){toast('新增失败：'+(e&&e.message?e.message:e),'warn')}
+    toast(t('eventAdded'));['evName','evCircuit','evLen','evCar','evDriver','evEngineer'].forEach(id=>{$(id).value=''});await loadAll();renderAll();
+  }catch(e){toast(t('addFailed')+(e&&e.message?e.message:e),'warn')}
 }
-async function delEvent(id){if(!confirm('删除该赛事及其使用/检查记录？'))return;try{const {error}=await sb.from('events').delete().eq('id',id);if(error)throw error;toast('已删除');await loadAll();renderAll()}catch(e){toast('删除失败：'+(e&&e.message?e.message:e),'warn')}}
+async function delEvent(id){if(!confirm(t('confirmDeleteEvent')))return;try{const {error}=await sb.from('events').delete().eq('id',id);if(error)throw error;toast(t('deleted'));await loadAll();renderAll()}catch(e){toast(t('deleteFailed')+(e&&e.message?e.message:e),'warn')}}
 
 function filterTyreSelect(selectId,kw){
   const select=$(selectId);if(!select)return;const currentVal=select.value;kw=(kw||'').toLowerCase().trim();
-  const list=kw?state.tyres.filter(t=>{const hay=[t.life_no,t.fia_id,t.type,t.status,t.brand,t.model,t.location].join(' ').toLowerCase();return hay.includes(kw)}):state.tyres;
-  const opts=list.map(t=>'<option value="'+t.id+'">'+esc(t.life_no)+' | '+esc(t.fia_id)+' | '+esc(t.type)+' | '+esc(t.status)+'</option>').join('');
-  select.innerHTML=opts||'<option value="">无匹配</option>';if(currentVal&&list.some(t=>t.id===currentVal))select.value=currentVal;
+  const list=kw?state.tyres.filter(tyre=>{const hay=[tyre.life_no,tyre.fia_id,tyre.type,tyre.status,tyre.brand,tyre.model,tyre.location].join(' ').toLowerCase();return hay.includes(kw)}):state.tyres;
+  const opts=list.map(tyre=>'<option value="'+tyre.id+'">'+esc(tyre.life_no)+' | '+esc(tyre.fia_id)+' | '+esc(labelType(tyre.type))+' | '+esc(labelStatus(tyre.status))+'</option>').join('');
+  select.innerHTML=opts||'<option value="">'+esc(t('noMatch'))+'</option>';if(currentVal&&list.some(tyre=>tyre.id===currentVal))select.value=currentVal;
 }
 function fillSelects(){
-  const evOpts=state.events.map(e=>'<option value="'+e.id+'">'+esc(e.name)+' '+esc(e.event_date)+'</option>').join('');
-  ['uEvent','iEvent','rEvent'].forEach(id=>{const s=$(id);if(!s)return;const old=s.value;s.innerHTML=evOpts||'<option value="">请先创建赛事</option>';if(old&&[...s.options].some(o=>o.value===old))s.value=old});
-  const sEvent=$('sEvent');if(sEvent){const old=sEvent.value;sEvent.innerHTML='<option value="">全部赛事</option>'+evOpts;if(old&&[...sEvent.options].some(o=>o.value===old))sEvent.value=old}
+  const evOpts=state.events.map(ev=>'<option value="'+ev.id+'">'+esc(ev.name)+' '+esc(ev.event_date)+'</option>').join('');
+  ['uEvent','iEvent','rEvent'].forEach(id=>{const s=$(id);if(!s)return;const old=s.value;s.innerHTML=evOpts||'<option value="">'+esc(t('pleaseCreateEvent'))+'</option>';if(old&&[...s.options].some(o=>o.value===old))s.value=old});
+  const sEvent=$('sEvent');if(sEvent){const old=sEvent.value;sEvent.innerHTML='<option value="">'+esc(t('allEvents'))+'</option>'+evOpts;if(old&&[...sEvent.options].some(o=>o.value===old))sEvent.value=old}
   filterTyreSelect('uTyre',$('uTyreSearch')?$('uTyreSearch').value:'');
   filterTyreSelect('iTyre',$('iTyreSearch')?$('iTyreSearch').value:'');
 }
 
 function renderUsages(){
-  const eid=$('uEvent').value;const el=$('usageList');
-  if(!eid){el.innerHTML='<div class="empty">请先创建赛事</div>';selectedUsages.clear();updateBatchUI();return}
-  const rows=state.usages.filter(u=>u.event_id===eid);
-  const valid=new Set(rows.map(u=>u.id));[...selectedUsages].forEach(id=>{if(!valid.has(id))selectedUsages.delete(id)});
-  if(!rows.length){el.innerHTML='<div class="empty">该赛事还没有使用记录</div>';updateBatchUI();return}
-  let h='<table><thead><tr><th><input type="checkbox" onclick="toggleAllUsages(this.checked)"></th><th>标记</th><th>FIA</th><th>节次</th><th>轮位</th><th>圈数</th><th>里程km</th><th>备注</th><th>操作</th></tr></thead><tbody>';
-  rows.forEach(u=>{const t=state.tyres.find(x=>x.id===u.tyre_id);const checked=selectedUsages.has(u.id)?'checked':'';h+='<tr>'+
-    '<td><input type="checkbox" '+checked+' onclick="toggleUsageSelect(\''+u.id+'\',this.checked)"></td>'+
-    '<td>'+(t?esc(t.life_no):'?')+'</td><td>'+(t?esc(t.fia_id):'')+'</td><td>'+esc(u.session)+'</td><td>'+esc(u.position)+'</td><td>'+u.laps+'</td><td>'+(Number(u.km)||0).toFixed(1)+'</td><td>'+esc(u.note)+'</td>'+
-    '<td><button class="btn-xs btn-ghost" onclick="delUsage(\''+u.id+'\')">删除</button></td></tr>'});
+  const eid=$('uEvent').value,el=$('usageList');
+  if(!eid){el.innerHTML='<div class="empty">'+esc(t('pleaseCreateEvent'))+'</div>';selectedUsages.clear();updateBatchUI();return}
+  const rows=state.usages.filter(u=>u.event_id===eid),valid=new Set(rows.map(u=>u.id));[...selectedUsages].forEach(id=>{if(!valid.has(id))selectedUsages.delete(id)});
+  if(!rows.length){el.innerHTML='<div class="empty">'+esc(t('emptyUsages'))+'</div>';updateBatchUI();return}
+  let h='<table><thead><tr><th><input type="checkbox" onclick="toggleAllUsages(this.checked)"></th><th>'+esc(t('lifeNo'))+'</th><th>'+esc(t('fiaId'))+'</th><th>'+esc(t('sessionShort'))+'</th><th>'+esc(t('position'))+'</th><th>'+esc(t('laps'))+'</th><th>km</th><th>'+esc(t('note'))+'</th><th></th></tr></thead><tbody>';
+  rows.forEach(u=>{const tyre=state.tyres.find(x=>x.id===u.tyre_id),checked=selectedUsages.has(u.id)?'checked':'';h+='<tr><td><input type="checkbox" '+checked+' onclick="toggleUsageSelect(\''+u.id+'\',this.checked)"></td><td>'+(tyre?esc(tyre.life_no):'?')+'</td><td>'+(tyre?esc(tyre.fia_id):'')+'</td><td>'+esc(u.session)+'</td><td>'+esc(u.position)+'</td><td>'+u.laps+'</td><td>'+(Number(u.km)||0).toFixed(1)+'</td><td>'+esc(u.note)+'</td><td><button class="btn-xs btn-ghost" onclick="delUsage(\''+u.id+'\')">'+esc(t('batchDelete'))+'</button></td></tr>'});
   el.innerHTML=h+'</tbody></table>';updateBatchUI();
 }
 async function addUsage(){
-  if(!sb){toast('云端未连接','warn');return}
+  if(!sb){toast(t('cloudNotConnected'),'warn');return}
   const eid=$('uEvent').value,tid=$('uTyre').value,session=$('uSession').value.trim(),laps=Number($('uLaps').value);
-  if(!eid||!tid){toast('请选择赛事和轮胎','warn');return}if(!session){toast('请填写节次','warn');return}if(!laps||laps<=0){toast('请填写圈数','warn');return}
-  const ev=state.events.find(e=>e.id===eid);const km=laps*(Number(ev.circuit_length)||0);
+  if(!eid||!tid){toast(t('pleaseEventTyre'),'warn');return}if(!session){toast(t('pleaseSession'),'warn');return}if(!laps||laps<=0){toast(t('pleaseLaps'),'warn');return}
+  const ev=state.events.find(x=>x.id===eid),km=laps*(Number(ev.circuit_length)||0);
   try{
     const {error}=await sb.from('usages').insert({event_id:eid,tyre_id:tid,session,position:$('uPos').value,laps,km,note:$('uNote').value.trim()});
     if(error)throw error;
-    const t=state.tyres.find(x=>x.id===tid);if(t&&t.status!=='已报废')await sb.from('tyres').update({status:'已装',updated_at:new Date().toISOString()}).eq('id',tid);
+    const tyre=state.tyres.find(x=>x.id===tid);if(tyre&&tyre.status!=='已报废')await sb.from('tyres').update({status:'已装',updated_at:new Date().toISOString()}).eq('id',tid);
     if(!state.config.sessions.includes(session)){state.config.sessions.push(session);await saveConfig()}
-    toast('使用记录已保存');$('uLaps').value='';$('uNote').value='';await loadAll();renderAll();
-  }catch(e){toast('保存失败：'+(e&&e.message?e.message:e),'warn')}
+    toast(t('usageSaved'));$('uLaps').value='';$('uNote').value='';await loadAll();renderAll();
+  }catch(e){toast(t('saveFailed')+(e&&e.message?e.message:e),'warn')}
 }
-async function delUsage(id){if(!confirm('删除该条使用记录？'))return;try{const {error}=await sb.from('usages').delete().eq('id',id);if(error)throw error;toast('已删除');await loadAll();renderAll()}catch(e){toast('删除失败：'+(e&&e.message?e.message:e),'warn')}}
+async function delUsage(id){if(!confirm(t('confirmDeleteUsage')))return;try{const {error}=await sb.from('usages').delete().eq('id',id);if(error)throw error;toast(t('deleted'));await loadAll();renderAll()}catch(e){toast(t('deleteFailed')+(e&&e.message?e.message:e),'warn')}}
 
 function renderInspections(){
-  const eid=$('iEvent').value;const el=$('inspectionList');const rows=state.inspections.filter(i=>i.event_id===eid);
-  const valid=new Set(rows.map(i=>i.id));[...selectedInsps].forEach(id=>{if(!valid.has(id))selectedInsps.delete(id)});
-  if(!rows.length){el.innerHTML='<div class="empty">该赛事还没有检查记录</div>';updateBatchUI();return}
-  let h='<table><thead><tr><th><input type="checkbox" onclick="toggleAllInsps(this.checked)"></th><th>轮胎</th><th>磨损mm</th><th>胎压</th><th>温度</th><th>损伤</th><th>动作</th><th>操作</th></tr></thead><tbody>';
-  rows.forEach(i=>{const t=state.tyres.find(x=>x.id===i.tyre_id);const checked=selectedInsps.has(i.id)?'checked':'';h+='<tr>'+
-    '<td><input type="checkbox" '+checked+' onclick="toggleInspSelect(\''+i.id+'\',this.checked)"></td>'+
-    '<td>'+(t?esc(t.life_no):'?')+'</td><td>'+esc(i.wear)+'</td><td>'+esc(i.pressure)+'</td><td>'+esc(i.temperature)+'</td><td>'+esc(i.damage)+'</td><td><span class="pill '+(i.action==='SCRAP'?'dead':'ok')+'">'+esc(i.action)+'</span></td>'+
-    '<td><button class="btn-xs btn-ghost" onclick="delInspection(\''+i.id+'\')">删除</button></td></tr>'});
+  const eid=$('iEvent').value,el=$('inspectionList'),rows=state.inspections.filter(i=>i.event_id===eid),valid=new Set(rows.map(i=>i.id));[...selectedInsps].forEach(id=>{if(!valid.has(id))selectedInsps.delete(id)});
+  if(!rows.length){el.innerHTML='<div class="empty">'+esc(t('emptyInsps'))+'</div>';updateBatchUI();return}
+  let h='<table><thead><tr><th><input type="checkbox" onclick="toggleAllInsps(this.checked)"></th><th>'+esc(t('tyre'))+'</th><th>'+esc(t('wear'))+'</th><th>'+esc(t('pressure'))+'</th><th>'+esc(t('temp'))+'</th><th>'+esc(t('damage'))+'</th><th>'+esc(t('action'))+'</th><th></th></tr></thead><tbody>';
+  rows.forEach(i=>{const tyre=state.tyres.find(x=>x.id===i.tyre_id),checked=selectedInsps.has(i.id)?'checked':'';h+='<tr><td><input type="checkbox" '+checked+' onclick="toggleInspSelect(\''+i.id+'\',this.checked)"></td><td>'+(tyre?esc(tyre.life_no):'?')+'</td><td>'+esc(i.wear)+'</td><td>'+esc(i.pressure)+'</td><td>'+esc(i.temperature)+'</td><td>'+esc(i.damage)+'</td><td><span class="pill '+(i.action==='SCRAP'?'dead':'ok')+'">'+esc(i.action)+'</span></td><td><button class="btn-xs btn-ghost" onclick="delInspection(\''+i.id+'\')">'+esc(t('batchDelete'))+'</button></td></tr>'});
   el.innerHTML=h+'</tbody></table>';updateBatchUI();
 }
 function onInspPhotoChange(input){inspPhotoFile=input.files&&input.files[0]?input.files[0]:null}
 async function addInspection(){
-  if(!sb){toast('云端未连接','warn');return}
-  const eid=$('iEvent').value,tid=$('iTyre').value;if(!eid||!tid){toast('请选择赛事和轮胎','warn');return}
-  const action=$('iAction').value;const tyre=state.tyres.find(x=>x.id===tid);const prevStatus=tyre?tyre.status:null;
+  if(!sb){toast(t('cloudNotConnected'),'warn');return}
+  const eid=$('iEvent').value,tid=$('iTyre').value;if(!eid||!tid){toast(t('pleaseEventTyre'),'warn');return}
+  const action=$('iAction').value,tyre=state.tyres.find(x=>x.id===tid),prevStatus=tyre?tyre.status:null;
   try{
     let photoUrl='';if(inspPhotoFile)photoUrl=await uploadImage(inspPhotoFile,'inspections');
     const {error}=await sb.from('inspections').insert({event_id:eid,tyre_id:tid,wear:Number($('iWear').value)||null,pressure:Number($('iPressure').value)||null,temperature:Number($('iTemp').value)||null,damage:$('iDamage').value.trim(),action,photo_url:photoUrl,prev_status:prevStatus});
     if(error)throw error;
     if(tyre)await sb.from('tyres').update({status:action==='SCRAP'?'已报废':'在库',updated_at:new Date().toISOString()}).eq('id',tid);
-    toast('检查已保存');inspPhotoFile=null;$('iPhoto').value='';await loadAll();renderAll();
-  }catch(e){toast('保存失败：'+(e&&e.message?e.message:e),'warn')}
+    toast(t('inspSaved'));inspPhotoFile=null;$('iPhoto').value='';await loadAll();renderAll();
+  }catch(e){toast(t('saveFailed')+(e&&e.message?e.message:e),'warn')}
 }
 async function delInspection(id){
-  const insp=state.inspections.find(i=>i.id===id);if(!confirm('删除该条检查记录？'))return;
+  const insp=state.inspections.find(i=>i.id===id);if(!confirm(t('confirmDeleteInsp')))return;
   try{
     const {error}=await sb.from('inspections').delete().eq('id',id);if(error)throw error;
-    if(insp&&insp.tyre_id&&insp.action==='SCRAP'){
-      const restore=insp.prev_status||'在库';
-      await sb.from('tyres').update({status:restore,updated_at:new Date().toISOString()}).eq('id',insp.tyre_id);
-    }
-    toast('已删除');await loadAll();renderAll();
-  }catch(e){toast('删除失败：'+(e&&e.message?e.message:e),'warn')}
+    if(insp&&insp.tyre_id&&insp.action==='SCRAP'){const restore=insp.prev_status||'在库';await sb.from('tyres').update({status:restore,updated_at:new Date().toISOString()}).eq('id',insp.tyre_id)}
+    toast(t('deleted'));await loadAll();renderAll();
+  }catch(e){toast(t('deleteFailed')+(e&&e.message?e.message:e),'warn')}
 }
 
 const SESSION_ORDER=['FP1','FP2','FP3','Q1','Q2','Q3','RACE 1','RACE 2','RACE 3'];
 function collectSessions(eid){const used=new Set(state.usages.filter(u=>u.event_id===eid).map(u=>u.session));const arr=[...used];arr.sort((a,b)=>{const ia=SESSION_ORDER.indexOf(a),ib=SESSION_ORDER.indexOf(b);if(ia===-1&&ib===-1)return a.localeCompare(b);if(ia===-1)return 1;if(ib===-1)return -1;return ia-ib});return arr}
-function reportHeader(ev){const logo=state.config.settings.teamLogo?'<img src="'+state.config.settings.teamLogo+'" style="max-height:'+(state.config.settings.logoSize||60)+'px">':'';return '<div class="rh"><div class="rh-top"><div class="rh-title">TYRES - HISTORY</div><div class="rh-logo">'+logo+'</div></div><div class="rh-info"><div><b>DATE</b><br>'+esc(ev.event_date)+'</div><div><b>CIRCUIT</b><br>'+esc(ev.circuit)+'</div><div><b>CIRCUIT LENGTH</b><br>'+(ev.circuit_length||'')+'</div><div><b>ENGINEER</b><br>'+esc(ev.engineer)+'</div><div><b>DRIVER</b><br>'+esc(ev.driver)+'</div><div><b>CAR NUMBER</b><br>'+esc(ev.car_no)+'</div></div></div>'}
-function buildReportTable(type,eid,sessions){const list=state.tyres.filter(t=>t.type===type&&state.usages.some(u=>u.event_id===eid&&u.tyre_id===t.id));if(!list.length)return '';let h='<div class="report-block"><div class="report-block-title">'+(type==='干胎'?'SLICK':'WET')+'</div><table class="rt"><thead><tr><th>LIFE NO.</th><th>PRE EVENT<br>TOTAL</th><th>FIA ID</th><th>COMPOUND</th>';sessions.forEach(s=>{h+='<th>'+esc(s)+'<br>LAPS</th><th>'+esc(s)+'<br>POS</th>'});h+='<th>EVENT TOTAL<br>LAPS</th><th>KMS</th><th>TOTAL KM</th><th>ACTION</th></tr></thead><tbody>';list.forEach(t=>{const us=state.usages.filter(u=>u.tyre_id===t.id&&u.event_id===eid);let laps=0,kms=0,cells='';sessions.forEach(s=>{const matched=us.filter(x=>x.session===s);if(matched.length){const l=matched.reduce((a,x)=>a+(Number(x.laps)||0),0);const posStr=matched.map(x=>x.position).join('/');laps+=l;kms+=matched.reduce((a,x)=>a+(Number(x.km)||0),0);cells+='<td>'+l+'</td><td>'+posStr+'</td>'}else cells+='<td></td><td></td>'});const pre=(Number(t.initial_km)||0)+state.usages.filter(u=>u.tyre_id===t.id&&u.event_id!==eid).reduce((a,u)=>a+(Number(u.km)||0),0);const total=pre+kms;const insp=state.inspections.filter(i=>i.tyre_id===t.id&&i.event_id===eid).pop();const action=insp?insp.action:(t.status==='已报废'?'SCRAP':'KEEP');h+='<tr><td>'+esc(t.life_no)+'</td><td>'+Math.round(pre)+'</td><td>'+esc(t.fia_id)+'</td><td>'+esc(t.brand)+' '+esc(t.model)+(type==='雨胎'?' WET':'')+'</td>'+cells+'<td>'+laps+'</td><td>'+kms.toFixed(1)+'</td><td>'+Math.round(total)+'</td><td>'+action+'</td></tr>'});h+='</tbody></table></div>';return h}
-function reportHTML(eid){const ev=state.events.find(e=>e.id===eid);if(!ev)return '<div class="empty">请选择赛事</div>';const sessions=collectSessions(eid);let html=reportHeader(ev);if(!sessions.length){html+='<div class="empty">该赛事还没有使用记录</div>';return html}html+=buildReportTable('干胎',eid,sessions);html+=buildReportTable('雨胎',eid,sessions);return html}
+function reportHeader(ev){const logo=state.config.settings.teamLogo?'<img src="'+state.config.settings.teamLogo+'" style="max-height:'+(state.config.settings.logoSize||60)+'px">':'';return '<div class="rh"><div class="rh-top"><div class="rh-title">'+esc(t('reportTitle'))+'</div><div class="rh-logo">'+logo+'</div></div><div class="rh-info"><div><b>'+esc(t('reportDate'))+'</b><br>'+esc(ev.event_date)+'</div><div><b>'+esc(t('reportCircuit'))+'</b><br>'+esc(ev.circuit)+'</div><div><b>'+esc(t('reportLength'))+'</b><br>'+(ev.circuit_length||'')+'</div><div><b>'+esc(t('reportEngineer'))+'</b><br>'+esc(ev.engineer)+'</div><div><b>'+esc(t('reportDriver'))+'</b><br>'+esc(ev.driver)+'</div><div><b>'+esc(t('reportCar'))+'</b><br>'+esc(ev.car_no)+'</div></div></div>'}
+function buildReportTable(type,eid,sessions){const list=state.tyres.filter(tyre=>tyre.type===type&&state.usages.some(u=>u.event_id===eid&&u.tyre_id===tyre.id));if(!list.length)return '';let h='<div class="report-block"><div class="report-block-title">'+esc(type==='干胎'?t('reportSlick'):t('reportWet'))+'</div><table class="rt"><thead><tr><th>'+esc(t('reportLife'))+'</th><th>'+esc(t('reportPre'))+'</th><th>'+esc(t('reportFia'))+'</th><th>'+esc(t('reportCompound'))+'</th>';sessions.forEach(s=>{h+='<th>'+esc(s)+'<br>'+esc(t('reportLaps'))+'</th><th>'+esc(s)+'<br>'+esc(t('reportPos'))+'</th>'});h+='<th>'+esc(t('reportEventTotal'))+'</th><th>'+esc(t('reportKms'))+'</th><th>'+esc(t('reportTotalKm'))+'</th><th>'+esc(t('reportAction'))+'</th></tr></thead><tbody>';list.forEach(tyre=>{const us=state.usages.filter(u=>u.tyre_id===tyre.id&&u.event_id===eid);let laps=0,kms=0,cells='';sessions.forEach(s=>{const matched=us.filter(x=>x.session===s);if(matched.length){const l=matched.reduce((a,x)=>a+(Number(x.laps)||0),0);const posStr=matched.map(x=>x.position).join('/');laps+=l;kms+=matched.reduce((a,x)=>a+(Number(x.km)||0),0);cells+='<td>'+l+'</td><td>'+posStr+'</td>'}else cells+='<td></td><td></td>'});const pre=(Number(tyre.initial_km)||0)+state.usages.filter(u=>u.tyre_id===tyre.id&&u.event_id!==eid).reduce((a,u)=>a+(Number(u.km)||0),0);const total=pre+kms;const insp=state.inspections.filter(i=>i.tyre_id===tyre.id&&i.event_id===eid).pop();const action=insp?insp.action:(tyre.status==='已报废'?'SCRAP':'KEEP');h+='<tr><td>'+esc(tyre.life_no)+'</td><td>'+Math.round(pre)+'</td><td>'+esc(tyre.fia_id)+'</td><td>'+esc(tyre.brand)+' '+esc(tyre.model)+(type==='雨胎'?' WET':'')+'</td>'+cells+'<td>'+laps+'</td><td>'+kms.toFixed(1)+'</td><td>'+Math.round(total)+'</td><td>'+action+'</td></tr>'});h+='</tbody></table></div>';return h}
+function reportHTML(eid){const ev=state.events.find(e=>e.id===eid);if(!ev)return '<div class="empty">'+esc(t('reportSelectEvent'))+'</div>';const sessions=collectSessions(eid);let html=reportHeader(ev);if(!sessions.length){html+='<div class="empty">'+esc(t('emptyUsages'))+'</div>';return html}html+=buildReportTable('干胎',eid,sessions);html+=buildReportTable('雨胎',eid,sessions);return html}
 function renderReport(){const eid=$('rEvent').value;$('reportArea').innerHTML=reportHTML(eid)}
 
 function isMobileDevice(){return /Android|iPhone|iPad|iPod|Mobile|HarmonyOS/i.test(navigator.userAgent)}
-function loadScriptOnce(src){return new Promise((resolve,reject)=>{if([...document.scripts].some(s=>s.src===src)){resolve();return}const s=document.createElement('script');s.src=src;s.onload=()=>resolve();s.onerror=()=>reject(new Error('脚本加载失败'));document.head.appendChild(s)})}
+function loadScriptOnce(src){return new Promise((resolve,reject)=>{if([...document.scripts].some(s=>s.src===src)){resolve();return}const s=document.createElement('script');s.src=src;s.onload=()=>resolve();s.onerror=()=>reject(new Error('script failed'));document.head.appendChild(s)})}
 async function ensureHtml2pdf(){if(window.html2pdf)return true;const urls=['https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js','https://unpkg.com/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js'];for(const u of urls){try{await loadScriptOnce(u);if(window.html2pdf)return true}catch(e){}}return !!window.html2pdf}
 function reportPrintCSS(){return '<style>body{font-family:Arial,"Microsoft YaHei",sans-serif;margin:8mm;color:#000}.rh{border:1.5px solid #000;margin-bottom:10px}.rh-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #000;padding:4px 8px}.rh-title{font-weight:700;font-size:15px}.rh-logo img{max-height:50px;max-width:110px}.rh-info{display:grid;grid-template-columns:repeat(6,1fr)}.rh-info>div{padding:4px 6px;border-right:1px solid #000;font-size:10px}.report-block{margin-bottom:14px}.report-block-title{font-weight:700;font-size:12px;margin:6px 0}.rt{width:100%;border-collapse:collapse;font-size:10px}.rt th,.rt td{border:1px solid #000;padding:3px 4px;text-align:center}.rt th{background:#f3f4f6}@page{size:A4 landscape;margin:8mm}</style>'}
 async function printReport(){
   if(!$('reportArea').innerHTML.trim())renderReport();
   if(!isMobileDevice()){window.print();return}
-  toast('正在生成PDF，请稍候…');
+  toast(t('pdfGenerating'));
   const ok=await ensureHtml2pdf();
-  if(!ok){
-    const w=window.open('','_blank');if(!w){toast('请允许弹窗后重试，或用电脑打印','warn');return}
-    w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>轮胎报表</title>'+reportPrintCSS()+'</head><body>'+$('reportArea').innerHTML+'</body></html>');w.document.close();
-    setTimeout(()=>{try{w.print()}catch(e){}},600);return;
-  }
-  try{
-    const el=$('reportArea');
-    await html2pdf().set({margin:5,filename:'tyre-report-'+Date.now()+'.pdf',image:{type:'jpeg',quality:0.95},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',windowWidth:el.scrollWidth},jsPDF:{unit:'mm',format:'a4',orientation:'landscape'},pagebreak:{mode:['css','legacy']}}).from(el).save();
-    toast('PDF已生成');
-  }catch(e){toast('PDF生成失败：'+(e&&e.message?e.message:e),'warn')}
+  if(!ok){const w=window.open('','_blank');if(!w){toast(t('allowPopup'),'warn');return}w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+esc(t('reportTitle'))+'</title>'+reportPrintCSS()+'</head><body>'+$('reportArea').innerHTML+'</body></html>');w.document.close();setTimeout(()=>{try{w.print()}catch(e){}},600);return}
+  try{const el=$('reportArea');await html2pdf().set({margin:5,filename:'tyre-report-'+Date.now()+'.pdf',image:{type:'jpeg',quality:0.95},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',windowWidth:el.scrollWidth},jsPDF:{unit:'mm',format:'a4',orientation:'landscape'},pagebreak:{mode:['css','legacy']}}).from(el).save();toast(t('pdfDone'))}catch(e){toast(t('pdfFailed')+(e&&e.message?e.message:e),'warn')}
 }
-function exportReportCSV(){const tables=document.querySelectorAll('#reportArea table');if(!tables.length){toast('请先生成报表','warn');return}let csv='';tables.forEach(tb=>{csv+=[...tb.rows].map(r=>[...r.cells].map(c=>'"'+c.innerText.replace(/"/g,'""')+'"').join(',')).join('\n')+'\n'});download('tyre-report.csv','\ufeff'+csv,'text/csv')}
+function exportReportCSV(){const tables=document.querySelectorAll('#reportArea table');if(!tables.length){toast(t('pleaseGenerate'),'warn');return}let csv='';tables.forEach(tb=>{csv+=[...tb.rows].map(r=>[...r.cells].map(c=>'"'+c.innerText.replace(/"/g,'""')+'"').join(',')).join('\n')+'\n'});download('tyre-report.csv','\ufeff'+csv,'text/csv')}
 function download(name,content,type){const a=document.createElement('a');const b=new Blob([content],{type:type||'text/plain'});a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
 
-function doSearch(){const kw=$('sKeyword').value.trim().toLowerCase(),eid=$('sEvent').value,driver=$('sDriver').value.trim().toLowerCase(),type=$('sType').value,status=$('sStatus').value;const driverEventIds=driver?state.events.filter(e=>(e.driver||'').toLowerCase().includes(driver)).map(e=>e.id):[];const list=state.tyres.filter(t=>{if(type&&t.type!==type)return false;if(status&&t.status!==status)return false;if(kw){const hay=[t.fia_id,t.life_no,t.brand,t.model,t.location,t.type,t.status].join(' ').toLowerCase();if(!hay.includes(kw))return false}if(eid&&!state.usages.some(u=>u.event_id===eid&&u.tyre_id===t.id))return false;if(driver&&!state.usages.some(u=>u.tyre_id===t.id&&driverEventIds.includes(u.event_id)))return false;return true});renderSearchResult(list)}
-function renderSearchResult(list){const el=$('searchResult');if(!list.length){el.innerHTML='<div class="empty">没有符合条件的轮胎</div>';return}let h='<table><thead><tr><th>标记</th><th>FIA</th><th>品牌/型号</th><th>类型</th><th>初始km</th><th>当前km</th><th>库位</th><th>状态</th><th>相关赛事/车手</th><th>操作</th></tr></thead><tbody>';list.forEach(t=>{const rel=[...new Set(state.usages.filter(u=>u.tyre_id===t.id).map(u=>{const ev=state.events.find(e=>e.id===u.event_id);return ev?(ev.name+(ev.driver?' / '+ev.driver:'')):''}).filter(Boolean))].join('<br>');h+='<tr><td><b>'+esc(t.life_no)+'</b></td><td>'+esc(t.fia_id)+'</td><td>'+esc(t.brand)+' '+esc(t.model)+'</td><td>'+esc(t.type)+'</td><td>'+(t.initial_km||0)+'</td><td>'+Math.round(tyreCurrentKm(t.id))+'</td><td>'+esc(t.location)+'</td><td><span class="pill '+statusClass(t.status)+'">'+esc(t.status)+'</span></td><td>'+(rel||'-')+'</td><td><button class="btn-xs" onclick="editTyre(\''+t.id+'\')">编辑</button></td></tr>'});el.innerHTML=h+'</tbody></table>'}
+function doSearch(){const kw=$('sKeyword').value.trim().toLowerCase(),eid=$('sEvent').value,driver=$('sDriver').value.trim().toLowerCase(),type=$('sType').value,status=$('sStatus').value;const driverEventIds=driver?state.events.filter(ev=>(ev.driver||'').toLowerCase().includes(driver)).map(ev=>ev.id):[];const list=state.tyres.filter(tyre=>{if(type&&tyre.type!==type)return false;if(status&&tyre.status!==status)return false;if(kw){const hay=[tyre.fia_id,tyre.life_no,tyre.brand,tyre.model,tyre.location,tyre.type,tyre.status].join(' ').toLowerCase();if(!hay.includes(kw))return false}if(eid&&!state.usages.some(u=>u.event_id===eid&&u.tyre_id===tyre.id))return false;if(driver&&!state.usages.some(u=>u.tyre_id===tyre.id&&driverEventIds.includes(u.event_id)))return false;return true});renderSearchResult(list)}
+function renderSearchResult(list){const el=$('searchResult');if(!list.length){el.innerHTML='<div class="empty">'+esc(t('emptySearch'))+'</div>';return}let h='<table><thead><tr><th>'+esc(t('lifeNo'))+'</th><th>'+esc(t('fiaId'))+'</th><th>'+esc(t('brand'))+'/'+esc(t('model'))+'</th><th>'+esc(t('type'))+'</th><th>'+esc(t('initKm'))+'</th><th>km</th><th>'+esc(t('location'))+'</th><th>'+esc(t('status'))+'</th><th>'+esc(t('event'))+'/'+esc(t('driver'))+'</th><th></th></tr></thead><tbody>';list.forEach(tyre=>{const rel=[...new Set(state.usages.filter(u=>u.tyre_id===tyre.id).map(u=>{const ev=state.events.find(ev=>ev.id===u.event_id);return ev?(ev.name+(ev.driver?' / '+ev.driver:'')):''}).filter(Boolean))].join('<br>');h+='<tr><td><b>'+esc(tyre.life_no)+'</b></td><td>'+esc(tyre.fia_id)+'</td><td>'+esc(tyre.brand)+' '+esc(tyre.model)+'</td><td>'+esc(labelType(tyre.type))+'</td><td>'+(tyre.initial_km||0)+'</td><td>'+Math.round(tyreCurrentKm(tyre.id))+'</td><td>'+esc(tyre.location)+'</td><td><span class="pill '+statusClass(tyre.status)+'">'+esc(labelStatus(tyre.status))+'</span></td><td>'+(rel||'-')+'</td><td><button class="btn-xs" onclick="editTyre(\''+tyre.id+'\')">'+esc(t('batchEdit'))+'</button></td></tr>'});el.innerHTML=h+'</tbody></table>'}
 function clearSearch(){['sKeyword','sDriver'].forEach(id=>{$(id).value=''});$('sEvent').value='';$('sType').value='';$('sStatus').value='';$('searchResult').innerHTML=''}
 
 function renderDatalists(){$('brandList').innerHTML=state.config.brands.map(b=>'<option value="'+esc(b)+'">').join('');$('compoundList').innerHTML=state.config.compounds.map(b=>'<option value="'+esc(b)+'">').join('');$('sizeList').innerHTML=state.config.sizes.map(b=>'<option value="'+esc(b)+'">').join('');$('circuitList').innerHTML=state.config.circuits.map(c=>'<option value="'+esc(c.name)+'">').join('');$('sessionList').innerHTML=state.config.sessions.map(s=>'<option value="'+esc(s)+'">').join('')}
 function renderDbChips(){const chip=(key,i,v)=>'<span class="chip">'+esc(v)+' <button onclick="delDbItem(\''+key+'\','+i+')">×</button></span>';$('dbBrands').innerHTML=state.config.brands.map((v,i)=>chip('brands',i,v)).join('');$('dbCompounds').innerHTML=state.config.compounds.map((v,i)=>chip('compounds',i,v)).join('');$('dbSizes').innerHTML=state.config.sizes.map((v,i)=>chip('sizes',i,v)).join('');$('dbSessions').innerHTML=state.config.sessions.map((v,i)=>chip('sessions',i,v)).join('');$('dbCircuits').innerHTML=state.config.circuits.map((c,i)=>'<span class="chip">'+esc(c.name)+' ('+(c.length||'')+') <button onclick="delDbCircuit('+i+')">×</button></span>').join('')}
-async function addDbItem(key,inputId){const input=$(inputId),v=input.value.trim();if(!v)return;if(!state.config[key].includes(v))state.config[key].push(v);input.value='';await saveConfig();renderDatalists();renderDbChips();toast('已添加')}
-async function delDbItem(key,i){if(!confirm('删除该数据库条目？'))return;state.config[key].splice(i,1);await saveConfig();renderDatalists();renderDbChips()}
-async function addDbCircuit(){const name=$('dbCircuitInput').value.trim(),len=Number($('dbCircuitLen').value)||0;if(!name){toast('请填写赛道名','warn');return}if(!state.config.circuits.some(c=>c.name===name))state.config.circuits.push({name,length:len});else{const c=state.config.circuits.find(c=>c.name===name);if(len)c.length=len}$('dbCircuitInput').value='';$('dbCircuitLen').value='';await saveConfig();renderDatalists();renderDbChips();toast('赛道已添加')}
-async function delDbCircuit(i){if(!confirm('删除该赛道？'))return;state.config.circuits.splice(i,1);await saveConfig();renderDatalists();renderDbChips()}
+async function addDbItem(key,inputId){const input=$(inputId),v=input.value.trim();if(!v)return;if(!state.config[key].includes(v))state.config[key].push(v);input.value='';await saveConfig();renderDatalists();renderDbChips();toast(t('added'))}
+async function delDbItem(key,i){if(!confirm(t('confirmDeleteTyre')))return;state.config[key].splice(i,1);await saveConfig();renderDatalists();renderDbChips()}
+async function addDbCircuit(){const name=$('dbCircuitInput').value.trim(),len=Number($('dbCircuitLen').value)||0;if(!name){toast(t('pleaseEventName'),'warn');return}if(!state.config.circuits.some(c=>c.name===name))state.config.circuits.push({name,length:len});else{const c=state.config.circuits.find(c=>c.name===name);if(len)c.length=len}$('dbCircuitInput').value='';$('dbCircuitLen').value='';await saveConfig();renderDatalists();renderDbChips();toast(t('circuitAdded'))}
+async function delDbCircuit(i){if(!confirm(t('confirmDeleteEvent')))return;state.config.circuits.splice(i,1);await saveConfig();renderDatalists();renderDbChips()}
 
-function applySettings(){const s=state.config.settings;$('teamNameDisplay').textContent=s.teamName||'赛车队轮胎管理';const box=$('logoBox');if(s.teamLogo)box.innerHTML='<img src="'+s.teamLogo+'">';else box.innerHTML='<span>LOGO</span>';$('setTeamName').value=s.teamName||'';$('setLogoSize').value=s.logoSize||60}
-async function saveSettings(){state.config.settings.teamName=$('setTeamName').value.trim()||'赛车队轮胎管理';state.config.settings.logoSize=Number($('setLogoSize').value)||60;await saveConfig();applySettings();toast('设置已保存')}
-async function onLogoFile(input){const f=input.files&&input.files[0];if(!f)return;try{const url=await uploadImage(f,'logo');state.config.settings.teamLogo=url;await saveConfig();applySettings();toast('LOGO已保存')}catch(e){toast('上传失败：'+(e&&e.message?e.message:e),'warn')}}
-async function removeLogo(){state.config.settings.teamLogo='';await saveConfig();applySettings();toast('LOGO已移除')}
+function applySettings(){const s=state.config.settings;$('teamNameDisplay').textContent=s.teamName||t('appTitle');const box=$('logoBox');if(s.teamLogo)box.innerHTML='<img src="'+s.teamLogo+'">';else box.innerHTML='<span>LOGO</span>';$('setTeamName').value=s.teamName||'';$('setLogoSize').value=s.logoSize||60}
+async function saveSettings(){state.config.settings.teamName=$('setTeamName').value.trim()||'赛车队轮胎管理';state.config.settings.logoSize=Number($('setLogoSize').value)||60;await saveConfig();applySettings();toast(t('settingsSaved'))}
+async function onLogoFile(input){const f=input.files&&input.files[0];if(!f)return;try{const url=await uploadImage(f,'logo');state.config.settings.teamLogo=url;await saveConfig();applySettings();toast(t('logoSaved'))}catch(e){toast(t('uploadFailed')+(e&&e.message?e.message:e),'warn')}}
+async function removeLogo(){state.config.settings.teamLogo='';await saveConfig();applySettings();toast(t('logoRemoved'))}
 
 function parseCSV(text){text=text.replace(/^\uFEFF/,'');const rows=[];let row=[],cell='',inQuote=false;for(let i=0;i<text.length;i++){const c=text[i];if(inQuote){if(c==='"'){if(text[i+1]==='"'){cell+='"';i++}else inQuote=false}else cell+=c}else{if(c==='"')inQuote=true;else if(c===','||c==='\t'){row.push(cell);cell=''}else if(c==='\n'){row.push(cell);if(row.some(x=>x.trim()))rows.push(row);row=[];cell=''}else if(c==='\r'){}else cell+=c}}if(cell||row.length){row.push(cell);if(row.some(x=>x.trim()))rows.push(row)}return rows}
-function readFileBuffer(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(new Error('文件读取失败'));r.readAsArrayBuffer(file)})}
+function readFileBuffer(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(new Error('file read failed'));r.readAsArrayBuffer(file)})}
 async function readFileTextAuto(file){const buf=await readFileBuffer(file);let text='';try{text=new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch(e){try{text=new TextDecoder('gb18030').decode(buf)}catch(_){text=new TextDecoder().decode(buf)}}return text.replace(/^\uFEFF/,'')}
-function onImportFile(input,targetId){const f=input.files&&input.files[0];if(!f)return;input.value='';readFileTextAuto(f).then(text=>{$(targetId).value=text;toast('文件已读取，请点击导入按钮')}).catch(e=>{toast('读取文件失败：'+(e&&e.message?e.message:e),'warn')})}
+function onImportFile(input,targetId){const f=input.files&&input.files[0];if(!f)return;input.value='';readFileTextAuto(f).then(text=>{$(targetId).value=text;toast(t('fileRead'))}).catch(e=>{toast(t('fileReadFailed')+(e&&e.message?e.message:e),'warn')})}
 function downloadTyreTemplate(){download('tyre-template.csv','\ufeffFIA编号,标记,品牌,型号,类型,尺寸,初始里程,库位,状态\n05523041,6-R5-03,MICHELIN,Pilot Sport CUP T H1,干胎,27/65/18,72,3—1,在库\n05525872,6-R5-04,MICHELIN,Pilot Sport CUP T H1,干胎,27/65/18,72,3—1,在库\n','text/csv')}
 function downloadEventTemplate(){download('event-template.csv','\ufeff赛事名称,日期,赛道,赛道长度,车号,车手,工程师\nSHAOXING R6,2026-10-23,绍兴国际赛车场,3.190,6,FRED LEE,ANTONIO CARROZZA\n','text/csv')}
 async function doImportTyres(){
-  if(!sb){toast('云端未连接','warn');return}
-  const text=$('importTyreText').value.trim();if(!text){toast('请粘贴或上传CSV','warn');return}
-  if(text.includes('\uFFFD')){toast('文本疑似乱码，请重新上传CSV，或把Excel另存为“CSV UTF-8”','warn');return}
-  const rows=parseCSV(text);if(rows.length<2){toast('数据不足','warn');return}
-  const payload=[];for(let i=1;i<rows.length;i++){const r=rows[i];const lifeNo=(r[1]||'').trim();if(!lifeNo)continue;payload.push({fia_id:(r[0]||'').trim(),life_no:lifeNo,brand:(r[2]||'').trim(),model:(r[3]||'').trim(),type:(r[4]||'干胎').trim()||'干胎',size:(r[5]||'').trim(),initial_km:Number(r[6])||0,location:(r[7]||'').trim(),status:(r[8]||'在库').trim()||'在库'})}
-  if(!payload.length){toast('没有有效数据','warn');return}
-  try{const {error}=await sb.from('tyres').upsert(payload,{onConflict:'life_no'});if(error)throw error;toast('导入成功：'+payload.length+' 条');$('importTyreText').value='';await loadAll();renderAll()}catch(e){toast('导入失败：'+(e&&e.message?e.message:e),'warn')}
+  if(!sb){toast(t('cloudNotConnected'),'warn');return}
+  const text=$('importTyreText').value.trim();if(!text){toast(t('pleaseCsv'),'warn');return}
+  if(text.includes('\uFFFD')){toast(t('garbled'),'warn');return}
+  const rows=parseCSV(text);if(rows.length<2){toast(t('dataTooShort'),'warn');return}
+  const payload=[];for(let i=1;i<rows.length;i++){const r=rows[i],lifeNo=(r[1]||'').trim();if(!lifeNo)continue;payload.push({fia_id:(r[0]||'').trim(),life_no:lifeNo,brand:(r[2]||'').trim(),model:(r[3]||'').trim(),type:(r[4]||'干胎').trim()||'干胎',size:(r[5]||'').trim(),initial_km:Number(r[6])||0,location:(r[7]||'').trim(),status:(r[8]||'在库').trim()||'在库'})}
+  if(!payload.length){toast(t('noValidData'),'warn');return}
+  try{const {error}=await sb.from('tyres').upsert(payload,{onConflict:'life_no'});if(error)throw error;toast(t('importOk')+payload.length);$('importTyreText').value='';await loadAll();renderAll()}catch(e){toast(t('importFailed')+(e&&e.message?e.message:e),'warn')}
 }
 async function doImportEvents(){
-  if(!sb){toast('云端未连接','warn');return}
-  const text=$('importEventText').value.trim();if(!text){toast('请粘贴或上传CSV','warn');return}
-  const rows=parseCSV(text);if(rows.length<2){toast('数据不足','warn');return}
-  const payload=[];for(let i=1;i<rows.length;i++){const r=rows[i];const name=(r[0]||'').trim();if(!name)continue;payload.push({name,event_date:(r[1]||'').trim()||null,circuit:(r[2]||'').trim(),circuit_length:Number(r[3])||0,car_no:(r[4]||'').trim(),driver:(r[5]||'').trim(),engineer:(r[6]||'').trim()})}
-  if(!payload.length){toast('没有有效数据','warn');return}
-  try{const {error}=await sb.from('events').insert(payload);if(error)throw error;toast('导入成功：'+payload.length+' 场');$('importEventText').value='';await loadAll();renderAll()}catch(e){toast('导入失败：'+(e&&e.message?e.message:e),'warn')}
+  if(!sb){toast(t('cloudNotConnected'),'warn');return}
+  const text=$('importEventText').value.trim();if(!text){toast(t('pleaseCsv'),'warn');return}
+  const rows=parseCSV(text);if(rows.length<2){toast(t('dataTooShort'),'warn');return}
+  const payload=[];for(let i=1;i<rows.length;i++){const r=rows[i],name=(r[0]||'').trim();if(!name)continue;payload.push({name,event_date:(r[1]||'').trim()||null,circuit:(r[2]||'').trim(),circuit_length:Number(r[3])||0,car_no:(r[4]||'').trim(),driver:(r[5]||'').trim(),engineer:(r[6]||'').trim()})}
+  if(!payload.length){toast(t('noValidData'),'warn');return}
+  try{const {error}=await sb.from('events').insert(payload);if(error)throw error;toast(t('importOk')+payload.length);$('importEventText').value='';await loadAll();renderAll()}catch(e){toast(t('importFailed')+(e&&e.message?e.message:e),'warn')}
 }
-function exportJSON(){const data={tyres:state.tyres,events:state.events,usages:state.usages,inspections:state.inspections,config:state.config,exportedAt:new Date().toISOString()};download('tyre-cloud-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(data,null,2),'application/json');toast('已导出备份文件')}
+function exportJSON(){const data={tyres:state.tyres,events:state.events,usages:state.usages,inspections:state.inspections,config:state.config,exportedAt:new Date().toISOString()};download('tyre-cloud-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(data,null,2),'application/json');toast(t('exported'))}
 
-/* 批量操作 */
 function toggleTyreSelect(id,checked){checked?selectedTyres.add(id):selectedTyres.delete(id);updateBatchUI()}
-function toggleAllTyres(checked){if(checked)state.tyres.forEach(t=>selectedTyres.add(t.id));else selectedTyres.clear();renderInventory();updateBatchUI()}
+function toggleAllTyres(checked){if(checked)state.tyres.forEach(tyre=>selectedTyres.add(tyre.id));else selectedTyres.clear();renderInventory();updateBatchUI()}
 function toggleEventSelect(id,checked){checked?selectedEvents.add(id):selectedEvents.delete(id);updateBatchUI()}
-function toggleAllEvents(checked){if(checked)state.events.forEach(e=>selectedEvents.add(e.id));else selectedEvents.clear();renderEvents();updateBatchUI()}
+function toggleAllEvents(checked){if(checked)state.events.forEach(ev=>selectedEvents.add(ev.id));else selectedEvents.clear();renderEvents();updateBatchUI()}
 function toggleUsageSelect(id,checked){checked?selectedUsages.add(id):selectedUsages.delete(id);updateBatchUI()}
-function toggleAllUsages(checked){const eid=$('uEvent').value;const rows=state.usages.filter(u=>u.event_id===eid);if(checked)rows.forEach(u=>selectedUsages.add(u.id));else rows.forEach(u=>selectedUsages.delete(u.id));renderUsages();updateBatchUI()}
+function toggleAllUsages(checked){const eid=$('uEvent').value,rows=state.usages.filter(u=>u.event_id===eid);if(checked)rows.forEach(u=>selectedUsages.add(u.id));else rows.forEach(u=>selectedUsages.delete(u.id));renderUsages();updateBatchUI()}
 function toggleInspSelect(id,checked){checked?selectedInsps.add(id):selectedInsps.delete(id);updateBatchUI()}
-function toggleAllInsps(checked){const eid=$('iEvent').value;const rows=state.inspections.filter(i=>i.event_id===eid);if(checked)rows.forEach(i=>selectedInsps.add(i.id));else rows.forEach(i=>selectedInsps.delete(i.id));renderInspections();updateBatchUI()}
-async function batchDeleteTyres(){const ids=[...selectedTyres];if(!ids.length){toast('请先勾选轮胎','warn');return}if(!confirm('删除选中的 '+ids.length+' 条轮胎及其使用/检查记录？'))return;try{const {error}=await sb.from('tyres').delete().in('id',ids);if(error)throw error;selectedTyres.clear();toast('已批量删除');await loadAll();renderAll()}catch(e){toast('批量删除失败：'+(e&&e.message?e.message:e),'warn')}}
-async function batchEditTyres(){const ids=[...selectedTyres];if(!ids.length){toast('请先勾选轮胎','warn');return}const field=$('batchTyreField').value,value=$('batchTyreValue').value.trim();if(!value){toast('请填写新值','warn');return}if(field==='type'&&!['干胎','雨胎'].includes(value)){toast('类型只能填 干胎 或 雨胎','warn');return}if(field==='status'&&!['在库','已装','已报废'].includes(value)){toast('状态只能填 在库/已装/已报废','warn');return}if(!confirm('批量修改选中的 '+ids.length+' 条轮胎？'))return;try{const updates={updated_at:new Date().toISOString()};updates[field]=value;const {error}=await sb.from('tyres').update(updates).in('id',ids);if(error)throw error;selectedTyres.clear();toast('已批量修改');await loadAll();renderAll()}catch(e){toast('批量修改失败：'+(e&&e.message?e.message:e),'warn')}}
-async function batchDeleteEvents(){const ids=[...selectedEvents];if(!ids.length){toast('请先勾选赛事','warn');return}if(!confirm('删除选中的 '+ids.length+' 场赛事及其记录？'))return;try{const {error}=await sb.from('events').delete().in('id',ids);if(error)throw error;selectedEvents.clear();toast('已批量删除');await loadAll();renderAll()}catch(e){toast('批量删除失败：'+(e&&e.message?e.message:e),'warn')}}
-async function batchEditEvents(){const ids=[...selectedEvents];if(!ids.length){toast('请先勾选赛事','warn');return}const field=$('batchEventField').value,value=$('batchEventValue').value.trim();if(!value){toast('请填写新值','warn');return}if(!confirm('批量修改选中的 '+ids.length+' 场赛事？'))return;try{const updates={};updates[field]=value;const {error}=await sb.from('events').update(updates).in('id',ids);if(error)throw error;selectedEvents.clear();toast('已批量修改');await loadAll();renderAll()}catch(e){toast('批量修改失败：'+(e&&e.message?e.message:e),'warn')}}
-async function batchDeleteUsages(){const ids=[...selectedUsages];if(!ids.length){toast('请先勾选使用记录','warn');return}if(!confirm('删除选中的 '+ids.length+' 条使用记录？'))return;try{const {error}=await sb.from('usages').delete().in('id',ids);if(error)throw error;selectedUsages.clear();toast('已批量删除');await loadAll();renderAll()}catch(e){toast('批量删除失败：'+(e&&e.message?e.message:e),'warn')}}
-async function batchEditUsages(){const ids=[...selectedUsages];if(!ids.length){toast('请先勾选使用记录','warn');return}const field=$('batchUsageField').value,value=$('batchUsageValue').value.trim();if(!value){toast('请填写新值','warn');return}if(!confirm('批量修改选中的 '+ids.length+' 条使用记录？'))return;try{const updates={};updates[field]=value;const {error}=await sb.from('usages').update(updates).in('id',ids);if(error)throw error;if(field==='session'&&!state.config.sessions.includes(value)){state.config.sessions.push(value);await saveConfig()}selectedUsages.clear();toast('已批量修改');await loadAll();renderAll()}catch(e){toast('批量修改失败：'+(e&&e.message?e.message:e),'warn')}}
-async function batchDeleteInspections(){const ids=[...selectedInsps];if(!ids.length){toast('请先勾选检查记录','warn');return}const targets=state.inspections.filter(i=>ids.includes(i.id));if(!confirm('删除选中的 '+ids.length+' 条检查记录，并恢复对应轮胎状态？'))return;try{const {error}=await sb.from('inspections').delete().in('id',ids);if(error)throw error;for(const insp of targets){if(!insp.tyre_id||insp.action!=='SCRAP')continue;const restore=insp.prev_status||'在库';await sb.from('tyres').update({status:restore,updated_at:new Date().toISOString()}).eq('id',insp.tyre_id)}selectedInsps.clear();toast('已批量删除并恢复状态');await loadAll();renderAll()}catch(e){toast('批量删除失败：'+(e&&e.message?e.message:e),'warn')}}
+function toggleAllInsps(checked){const eid=$('iEvent').value,rows=state.inspections.filter(i=>i.event_id===eid);if(checked)rows.forEach(i=>selectedInsps.add(i.id));else rows.forEach(i=>selectedInsps.delete(i.id));renderInspections();updateBatchUI()}
+async function batchDeleteTyres(){const ids=[...selectedTyres];if(!ids.length){toast(t('pleaseSelect'),'warn');return}if(!confirm(t('confirmBatchDeleteTyres',{n:ids.length})))return;try{const {error}=await sb.from('tyres').delete().in('id',ids);if(error)throw error;selectedTyres.clear();toast(t('batchDeleted'));await loadAll();renderAll()}catch(e){toast(t('deleteFailed')+(e&&e.message?e.message:e),'warn')}}
+async function batchEditTyres(){const ids=[...selectedTyres];if(!ids.length){toast(t('pleaseSelect'),'warn');return}const field=$('batchTyreField').value,value=$('batchTyreValue').value.trim();if(!value){toast(t('fillValue'),'warn');return}if(field==='type'&&!['干胎','雨胎'].includes(value)){toast(t('invalidType'),'warn');return}if(field==='status'&&!['在库','已装','已报废'].includes(value)){toast(t('invalidStatus'),'warn');return}if(!confirm(t('confirmBatchEditTyres',{n:ids.length})))return;try{const updates={updated_at:new Date().toISOString()};updates[field]=value;const {error}=await sb.from('tyres').update(updates).in('id',ids);if(error)throw error;selectedTyres.clear();toast(t('batchEdited'));await loadAll();renderAll()}catch(e){toast(t('saveFailed')+(e&&e.message?e.message:e),'warn')}}
+async function batchDeleteEvents(){const ids=[...selectedEvents];if(!ids.length){toast(t('pleaseSelect'),'warn');return}if(!confirm(t('confirmBatchDeleteEvents',{n:ids.length})))return;try{const {error}=await sb.from('events').delete().in('id',ids);if(error)throw error;selectedEvents.clear();toast(t('batchDeleted'));await loadAll();renderAll()}catch(e){toast(t('deleteFailed')+(e&&e.message?e.message:e),'warn')}}
+async function batchEditEvents(){const ids=[...selectedEvents];if(!ids.length){toast(t('pleaseSelect'),'warn');return}const field=$('batchEventField').value,value=$('batchEventValue').value.trim();if(!value){toast(t('fillValue'),'warn');return}if(!confirm(t('confirmBatchEditEvents',{n:ids.length})))return;try{const updates={};updates[field]=value;const {error}=await sb.from('events').update(updates).in('id',ids);if(error)throw error;selectedEvents.clear();toast(t('batchEdited'));await loadAll();renderAll()}catch(e){toast(t('saveFailed')+(e&&e.message?e.message:e),'warn')}}
+async function batchDeleteUsages(){const ids=[...selectedUsages];if(!ids.length){toast(t('pleaseSelect'),'warn');return}if(!confirm(t('confirmBatchDeleteUsages',{n:ids.length})))return;try{const {error}=await sb.from('usages').delete().in('id',ids);if(error)throw error;selectedUsages.clear();toast(t('batchDeleted'));await loadAll();renderAll()}catch(e){toast(t('deleteFailed')+(e&&e.message?e.message:e),'warn')}}
+async function batchEditUsages(){const ids=[...selectedUsages];if(!ids.length){toast(t('pleaseSelect'),'warn');return}const field=$('batchUsageField').value,value=$('batchUsageValue').value.trim();if(!value){toast(t('fillValue'),'warn');return}if(!confirm(t('confirmBatchEditUsages',{n:ids.length})))return;try{const updates={};updates[field]=value;const {error}=await sb.from('usages').update(updates).in('id',ids);if(error)throw error;if(field==='session'&&!state.config.sessions.includes(value)){state.config.sessions.push(value);await saveConfig()}selectedUsages.clear();toast(t('batchEdited'));await loadAll();renderAll()}catch(e){toast(t('saveFailed')+(e&&e.message?e.message:e),'warn')}}
+async function batchDeleteInspections(){const ids=[...selectedInsps];if(!ids.length){toast(t('pleaseSelect'),'warn');return}const targets=state.inspections.filter(i=>ids.includes(i.id));if(!confirm(t('confirmBatchDeleteInsps',{n:ids.length})))return;try{const {error}=await sb.from('inspections').delete().in('id',ids);if(error)throw error;for(const insp of targets){if(!insp.tyre_id||insp.action!=='SCRAP')continue;const restore=insp.prev_status||'在库';await sb.from('tyres').update({status:restore,updated_at:new Date().toISOString()}).eq('id',insp.tyre_id)}selectedInsps.clear();toast(t('batchDeleted'));await loadAll();renderAll()}catch(e){toast(t('deleteFailed')+(e&&e.message?e.message:e),'warn')}}
 
-/* FIA 识别 */
 function cleanFiaCode(raw){if(!raw)return '';let s=String(raw).replace(/\s/g,'').replace(/^\*+|\*+$/g,'');s=s.replace(/^FIA[:\-]?/i,'');const m8=s.match(/\b\d{8}\b/)||s.match(/\d{8}/);if(m8)return m8[0];const m=s.match(/\d{6,12}/);return m?m[0]:s}
-function fileToImage(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(new Error('图片加载失败'));img.src=r.result};r.onerror=()=>reject(new Error('文件读取失败'));r.readAsDataURL(file)})}
+function fileToImage(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(new Error('image failed'));img.src=r.result};r.onerror=()=>reject(new Error('file failed'));r.readAsDataURL(file)})}
 function resizeImageToCanvas(img,maxSide){let w=img.naturalWidth||img.width,h=img.naturalHeight||img.height;if(!w||!h){w=1000;h=1000}const scale=Math.min(1,maxSide/Math.max(w,h));w=Math.max(1,Math.round(w*scale));h=Math.max(1,Math.round(h*scale));const c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.drawImage(img,0,0,w,h);return c}
-function rotateCanvas(srcCanvas,deg){const rad=deg*Math.PI/180;const sin=Math.abs(Math.sin(rad)),cos=Math.abs(Math.cos(rad));const w=Math.round(srcCanvas.width*cos+srcCanvas.height*sin);const h=Math.round(srcCanvas.width*sin+srcCanvas.height*cos);const c=document.createElement('canvas');c.width=Math.max(1,w);c.height=Math.max(1,h);const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.translate(c.width/2,c.height/2);ctx.rotate(rad);ctx.drawImage(srcCanvas,-srcCanvas.width/2,-srcCanvas.height/2);return c}
-function enhanceCanvas(srcCanvas,mode){const c=document.createElement('canvas');c.width=srcCanvas.width;c.height=srcCanvas.height;const ctx=c.getContext('2d');ctx.drawImage(srcCanvas,0,0);if(mode==='raw')return c;const img=ctx.getImageData(0,0,c.width,c.height);const d=img.data;if(mode==='gray'){for(let i=0;i<d.length;i+=4){const y=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2];d[i]=d[i+1]=d[i+2]=y}}else if(mode==='contrast'){const contrast=1.8,intercept=128*(1-contrast);for(let i=0;i<d.length;i+=4){for(let k=0;k<3;k++){let v=contrast*d[i+k]+intercept;d[i+k]=v<0?0:v>255?255:v}}}else if(mode==='binary'){for(let i=0;i<d.length;i+=4){const y=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2];const v=y<125?0:255;d[i]=d[i+1]=d[i+2]=v}}ctx.putImageData(img,0,0);return c}
-function findYellowROI(canvas){const maxW=420,scale=Math.min(1,maxW/canvas.width),sw=Math.max(1,Math.round(canvas.width*scale)),sh=Math.max(1,Math.round(canvas.height*scale));const tmp=document.createElement('canvas');tmp.width=sw;tmp.height=sh;const ctx=tmp.getContext('2d');ctx.drawImage(canvas,0,0,sw,sh);const data=ctx.getImageData(0,0,sw,sh).data;let minX=sw,minY=sh,maxX=0,maxY=0,count=0;for(let y=0;y<sh;y++){for(let x=0;x<sw;x++){const i=(y*sw+x)*4,r=data[i],g=data[i+1],b=data[i+2];if(r>130&&g>95&&b<145&&(r-b)>35&&(g-b)>20&&r>=g-20){if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y;count++}}}if(count<80||maxX<=minX||maxY<=minY)return null;const padX=(maxX-minX)*0.18+10,padY=(maxY-minY)*0.25+10;const bx=Math.max(0,minX-padX)/scale,by=Math.max(0,minY-padY)/scale,bw=Math.min(canvas.width,bx+(maxX-minX+padX*2)/scale)-bx,bh=Math.min(canvas.height,by+(maxY-minY+padY*2)/scale)-by;return{x:Math.round(bx),y:Math.round(by),w:Math.round(bw),h:Math.round(bh)}}
+function rotateCanvas(srcCanvas,deg){const rad=deg*Math.PI/180,sin=Math.abs(Math.sin(rad)),cos=Math.abs(Math.cos(rad)),w=Math.round(srcCanvas.width*cos+srcCanvas.height*sin),h=Math.round(srcCanvas.width*sin+srcCanvas.height*cos),c=document.createElement('canvas');c.width=Math.max(1,w);c.height=Math.max(1,h);const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.translate(c.width/2,c.height/2);ctx.rotate(rad);ctx.drawImage(srcCanvas,-srcCanvas.width/2,-srcCanvas.height/2);return c}
+function enhanceCanvas(srcCanvas,mode){const c=document.createElement('canvas');c.width=srcCanvas.width;c.height=srcCanvas.height;const ctx=c.getContext('2d');ctx.drawImage(srcCanvas,0,0);if(mode==='raw')return c;const img=ctx.getImageData(0,0,c.width,c.height),d=img.data;if(mode==='gray'){for(let i=0;i<d.length;i+=4){const y=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2];d[i]=d[i+1]=d[i+2]=y}}else if(mode==='contrast'){const contrast=1.8,intercept=128*(1-contrast);for(let i=0;i<d.length;i+=4){for(let k=0;k<3;k++){let v=contrast*d[i+k]+intercept;d[i+k]=v<0?0:v>255?255:v}}}else if(mode==='binary'){for(let i=0;i<d.length;i+=4){const y=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2];const v=y<125?0:255;d[i]=d[i+1]=d[i+2]=v}}ctx.putImageData(img,0,0);return c}
+function findYellowROI(canvas){const maxW=420,scale=Math.min(1,maxW/canvas.width),sw=Math.max(1,Math.round(canvas.width*scale)),sh=Math.max(1,Math.round(canvas.height*scale)),tmp=document.createElement('canvas');tmp.width=sw;tmp.height=sh;const ctx=tmp.getContext('2d');ctx.drawImage(canvas,0,0,sw,sh);const data=ctx.getImageData(0,0,sw,sh).data;let minX=sw,minY=sh,maxX=0,maxY=0,count=0;for(let y=0;y<sh;y++){for(let x=0;x<sw;x++){const i=(y*sw+x)*4,r=data[i],g=data[i+1],b=data[i+2];if(r>130&&g>95&&b<145&&(r-b)>35&&(g-b)>20&&r>=g-20){if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y;count++}}}if(count<80||maxX<=minX||maxY<=minY)return null;const padX=(maxX-minX)*0.18+10,padY=(maxY-minY)*0.25+10,bx=Math.max(0,minX-padX)/scale,by=Math.max(0,minY-padY)/scale,bw=Math.min(canvas.width,bx+(maxX-minX+padX*2)/scale)-bx,bh=Math.min(canvas.height,by+(maxY-minY+padY*2)/scale)-by;return{x:Math.round(bx),y:Math.round(by),w:Math.round(bw),h:Math.round(bh)}}
 function cropCanvas(src,roi,scale){scale=scale||1;const c=document.createElement('canvas');c.width=Math.max(1,Math.round(roi.w*scale));c.height=Math.max(1,Math.round(roi.h*scale));const ctx=c.getContext('2d');ctx.imageSmoothingEnabled=true;ctx.drawImage(src,roi.x,roi.y,roi.w,roi.h,0,0,c.width,c.height);return c}
-function decodeCanvasWithZXing(canvas){if(typeof ZXing==='undefined')return null;try{const hints=new Map();hints.set(ZXing.DecodeHintType.TRY_HARDER,true);if(ZXing.DecodeHintType.ALSO_INVERTED!==undefined)hints.set(ZXing.DecodeHintType.ALSO_INVERTED,true);const fmt=ZXing.BarcodeFormat||{};const formats=[fmt.CODE_128,fmt.CODE_39,fmt.CODE_93,fmt.ITF,fmt.EAN_13,fmt.EAN_8,fmt.UPC_A,fmt.UPC_E,fmt.QR_CODE].filter(Boolean);if(formats.length)hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS,formats);const reader=new ZXing.MultiFormatReader();reader.setHints(hints);const binClasses=[ZXing.HybridBinarizer,ZXing.GlobalHistogramBinarizer].filter(Boolean);for(const B of binClasses){try{let source;if(ZXing.HTMLCanvasElementLuminanceSource)source=new ZXing.HTMLCanvasElementLuminanceSource(canvas);else if(ZXing.RGBLuminanceSource){const ctx=canvas.getContext('2d');const img=ctx.getImageData(0,0,canvas.width,canvas.height);source=new ZXing.RGBLuminanceSource(canvas.width,canvas.height,img.data)}else return null;const bitmap=new ZXing.BinaryBitmap(new B(source));const res=reader.decode(bitmap,hints);if(res&&res.getText())return res.getText()}catch(e){}}}catch(e){}return null}
-async function onFiaFile(input){const f=input.files&&input.files[0];if(!f)return;input.value='';try{const img=await fileToImage(f),base=resizeImageToCanvas(img,1400);for(const deg of [90,-90,0,180,85,95]){const rot=rotateCanvas(base,deg);for(const mode of ['raw','gray','contrast']){const c=mode==='raw'?rot:enhanceCanvas(rot,mode);const val=cleanFiaCode(decodeCanvasWithZXing(c));if(val){$('fia').value=val;toast('识别成功：'+val);return}}}const roi=findYellowROI(base);if(roi){const crop=cropCanvas(base,roi,2);for(const deg of [90,-90,85,95,0,180]){const rot=rotateCanvas(crop,deg);for(const mode of ['raw','gray','contrast','binary']){const c=mode==='raw'?rot:enhanceCanvas(rot,mode);const val=cleanFiaCode(decodeCanvasWithZXing(c));if(val){$('fia').value=val;toast('识别成功：'+val);return}}}}toast('未识别到条码，请手动输入','warn')}catch(e){toast('识别失败：'+(e&&e.message?e.message:e),'warn')}}
-async function stopScan(){if(html5QrCode){try{await html5QrCode.stop()}catch(e){}try{html5QrCode.clear()}catch(e){}html5QrCode=null}if(scanOverlay){scanOverlay.remove();scanOverlay=null}}
-async function scanFia(){if(typeof Html5Qrcode==='undefined'){toast('识别库未加载，请联网后重试或用「图片」识别/手动输入','warn');return}if(html5QrCode){await stopScan();return}scanOverlay=document.createElement('div');scanOverlay.id='scanOverlay';scanOverlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;';scanOverlay.innerHTML='<div id="qrReader" style="width:100%;max-width:420px;background:#fff;border-radius:8px;overflow:hidden;"></div><p style="color:#fff;margin:10px 0;">将条码对准摄像头</p><div style="display:flex;gap:8px;"><button id="scanPickFile" class="btn-ghost">相册图片识别</button><button id="scanClose" class="btn-ghost">关闭</button></div>';document.body.appendChild(scanOverlay);document.getElementById('scanClose').onclick=stopScan;document.getElementById('scanPickFile').onclick=()=>{stopScan();document.getElementById('fiaFile').click()};try{html5QrCode=new Html5Qrcode("qrReader");await html5QrCode.start({facingMode:"environment"},{fps:10},(decodedText)=>{const val=cleanFiaCode(decodedText);if(val){$('fia').value=val;toast('识别成功：'+val);stopScan()}},()=>{})}catch(e){toast('摄像头打开失败：'+(e&&e.message?e.message:e),'warn');stopScan()}}
-
-(async function init(){
-  bindTabs();
-  if(!sb){showLogin();$('loginMsg').textContent='云端连接失败：'+(sbInitError||'请刷新页面或检查网络');return}
-  try{const {data:{session}}=await sb.auth.getSession();if(session)await enterApp();else showLogin()}
-  catch(e){showLogin();$('loginMsg').textContent='读取登录状态失败：'+(e&&e.message?e.message:e)}
-  sb.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_IN'&&session)enterApp();if(event==='SIGNED_OUT')showLogin()});
-})();
-</script>
-</body>
-</html>
+function decodeCanvasWithZXing(canvas){if(typeof ZXing==='undefined')return null;try{const hints=new Map();hints.set(ZXing.DecodeHintType.TRY_HARDER,true);if(ZXing.DecodeHintType.ALSO_INVERTED!==undefined)hints.set(ZXing.DecodeHintType.ALSO_INVERTED,true);const fmt=ZXing.BarcodeFormat||{},formats=[fmt.CODE_128,fmt.CODE_39,fmt.CODE_93,fmt.ITF,fmt.EAN_13,fmt.EAN_8,fmt.UPC_A,fmt.UPC_E,fmt.QR_CODE].filter(Boolean);if(formats.length)hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS,formats);const reader=new ZXing.MultiFormatReader();reader.setHints(hints);const binClasses=[ZXing.HybridBinarizer,ZXing.GlobalHistogramBinarizer].filter(Boolean);for(const B of binClasses){try{let source;if(ZXing.HTMLCanvasElementLuminanceSource)source=new ZXing.HTMLCanvasElementLuminanceSource(canvas);else if(ZXing.RGBLuminanceSource){const ctx=canvas.getContext('2d'),img=ctx.getImageData(0,0,canvas.width,canvas.height);source=new ZX
