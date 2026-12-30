@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
+<html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111827">
@@ -121,7 +120,7 @@ header.topbar,nav.tabs,.section:not(#sec-report),.no-print,.toast,.login-wrap{di
 </head>
 <body>
 
-<div id="loginScreen" class="login-wrap">
+<div id="loginScreen" class="login-wrap" style="display: flex;">
   <div class="login-box">
     <h1 data-i18n="loginTitle">赛车队轮胎管理</h1>
     <p data-i18n="loginDesc">请输入团队公共账号。账号由管理员在 Supabase 创建。</p>
@@ -164,7 +163,7 @@ header.topbar,nav.tabs,.section:not(#sec-report),.no-print,.toast,.login-wrap{di
 <main>
 <section id="sec-inventory" class="section active">
   <h2 data-i18n="hInventory">轮胎库存</h2>
-  <div class="stat-chips" id="invStat"></div>
+  <div class="stat-chips" id="invStat"><span class="chip">总数 0</span><span class="chip">在库 0</span><span class="chip">已装 0</span><span class="chip">已报废 0</span></div>
   <div class="card">
     <div class="form-grid">
       <div class="field">
@@ -193,7 +192,7 @@ header.topbar,nav.tabs,.section:not(#sec-report),.no-print,.toast,.login-wrap{di
   </div>
   <div class="card no-print">
     <div class="form-grid">
-      <div class="field"><label data-i18n="batchSelected">已选轮胎</label><div id="tyreSelCount" class="hint">0</div></div>
+      <div class="field"><label data-i18n="batchSelected">已选轮胎</label><div id="tyreSelCount" class="hint">已选 0 条</div></div>
       <div class="field">
         <label data-i18n="batchField">批量修改字段</label>
         <select id="batchTyreField">
@@ -212,7 +211,7 @@ header.topbar,nav.tabs,.section:not(#sec-report),.no-print,.toast,.login-wrap{di
       <button class="btn-danger" onclick="batchDeleteTyres()" data-i18n="batchDelete">批量删除选中</button>
     </div>
   </div>
-  <div class="tablewrap" id="tyreList"></div>
+  <div class="tablewrap" id="tyreList"><div class="empty">还没有轮胎，请在上方添加，或到「数据/设置」批量导入。</div></div>
 </section>
 
 <section id="sec-events" class="section">
@@ -229,7 +228,7 @@ header.topbar,nav.tabs,.section:not(#sec-report),.no-print,.toast,.login-wrap{di
   </div>
   <div class="card no-print">
     <div class="form-grid">
-      <div class="field"><label data-i18n="batchSelectedEvent">已选赛事</label><div id="eventSelCount" class="hint">0</div></div>
+      <div class="field"><label data-i18n="batchSelectedEvent">已选赛事</label><div id="eventSelCount" class="hint">已选 0 条</div></div>
       <div class="field">
         <label data-i18n="batchField">批量修改字段</label>
         <select id="batchEventField">
@@ -245,7 +244,7 @@ header.topbar,nav.tabs,.section:not(#sec-report),.no-print,.toast,.login-wrap{di
       <button class="btn-danger" onclick="batchDeleteEvents()" data-i18n="batchDelete">批量删除选中</button>
     </div>
   </div>
-  <div class="tablewrap" id="eventList"></div>
+  <div class="tablewrap" id="eventList"><div class="empty">还没有赛事，请在上方新增，或到「数据/设置」批量导入。</div></div>
 </section>
 
 <section id="sec-entry" class="section">
@@ -253,12 +252,12 @@ header.topbar,nav.tabs,.section:not(#sec-report),.no-print,.toast,.login-wrap{di
   <div class="card">
     <h3 data-i18n="usageRecord">使用记录</h3>
     <div class="form-grid">
-      <div class="field"><label data-i18n="event">赛事</label><select id="uEvent" onchange="renderUsages();prefillMeta('u',true)"></select></div>
+      <div class="field"><label data-i18n="event">赛事</label><select id="uEvent" onchange="renderUsages();prefillMeta('u',true)"><option value="">请先创建赛事</option></select></div>
       <div class="field"><label data-i18n="driver">车手</label><input id="uDriver" data-i18n-placeholder="driverPlaceholder" placeholder="车手姓名" autocomplete="off"></div>
       <div class="field"><label data-i18n="carNo">车号</label><input id="uCarNo" placeholder="6" autocomplete="off"></div>
       <div class="field"><label data-i18n="engineer">工程师</label><input id="uEngineer" data-i18n-placeholder="engineerPlaceholder" placeholder="工程师" autocomplete="off"></div>
       <div class="field"><label data-i18n="searchTyre">搜索轮胎</label><input id="uTyreSearch" data-i18n-placeholder="searchTyrePlaceholder" placeholder="FIA/标记/状态筛选" oninput="filterTyreSelect('uTyre',this.value)"></div>
-      <div class="field"><label data-i18n="tyre">轮胎</label><select id="uTyre"></select></div>
+      <div class="field"><label data-i18n="tyre">轮胎</label><select id="uTyre"><option value="">无匹配</option></select></div>
       <div class="field"><label data-i18n="session">节次（可手动输入）</label><input id="uSession" list="sessionList" data-i18n-placeholder="sessionPlaceholder" placeholder="FP1 / Q1 / 自定义" autocomplete="off"></div>
       <div class="field"><label data-i18n="position">轮位</label><select id="uPos"><option>FL</option><option>FR</option><option>RL</option><option>RR</option></select></div>
       <div class="field"><label data-i18n="laps">圈数</label><input id="uLaps" type="number" inputmode="numeric" placeholder="13"></div>
@@ -268,7 +267,7 @@ header.topbar,nav.tabs,.section:not(#sec-report),.no-print,.toast,.login-wrap{di
   </div>
   <div class="card no-print">
     <div class="form-grid">
-      <div class="field"><label data-i18n="batchSelectedUsage">已选使用记录</label><div id="usageSelCount" class="hint">0</div></div>
+      <div class="field"><label data-i18n="batchSelectedUsage">已选使用记录</label><div id="usageSelCount" class="hint">已选 0 条</div></div>
       <div class="field">
         <label data-i18n="batchField">批量修改字段</label>
         <select id="batchUsageField">
@@ -287,17 +286,17 @@ header.topbar,nav.tabs,.section:not(#sec-report),.no-print,.toast,.login-wrap{di
       <button class="btn-danger" onclick="batchDeleteUsages()" data-i18n="batchDelete">批量删除选中</button>
     </div>
   </div>
-  <div class="tablewrap" id="usageList"></div>
+  <div class="tablewrap" id="usageList"><div class="empty">请先创建赛事</div></div>
 
   <div class="card">
     <h3 data-i18n="inspection">赛后检查</h3>
     <div class="form-grid">
-      <div class="field"><label data-i18n="event">赛事</label><select id="iEvent" onchange="renderInspections();prefillMeta('i',true)"></select></div>
+      <div class="field"><label data-i18n="event">赛事</label><select id="iEvent" onchange="renderInspections();prefillMeta('i',true)"><option value="">请先创建赛事</option></select></div>
       <div class="field"><label data-i18n="driver">车手</label><input id="iDriver" data-i18n-placeholder="driverPlaceholder" placeholder="车手姓名" autocomplete="off"></div>
       <div class="field"><label data-i18n="carNo">车号</label><input id="iCarNo" placeholder="6" autocomplete="off"></div>
       <div class="field"><label data-i18n="engineer">工程师</label><input id="iEngineer" data-i18n-placeholder="engineerPlaceholder" placeholder="工程师" autocomplete="off"></div>
       <div class="field"><label data-i18n="searchTyre">搜索轮胎</label><input id="iTyreSearch" data-i18n-placeholder="searchTyrePlaceholder" placeholder="FIA/标记/状态筛选" oninput="filterTyreSelect('iTyre',this.value)"></div>
-      <div class="field"><label data-i18n="tyre">轮胎</label><select id="iTyre"></select></div>
+      <div class="field"><label data-i18n="tyre">轮胎</label><select id="iTyre"><option value="">无匹配</option></select></div>
       <div class="field"><label data-i18n="wear">磨损 mm</label><input id="iWear" placeholder="1.5" inputmode="decimal"></div>
       <div class="field"><label data-i18n="pressure">胎压</label><input id="iPressure" placeholder="2.1" inputmode="decimal"></div>
       <div class="field"><label data-i18n="temp">温度</label><input id="iTemp" placeholder="80" inputmode="decimal"></div>
@@ -309,13 +308,13 @@ header.topbar,nav.tabs,.section:not(#sec-report),.no-print,.toast,.login-wrap{di
   </div>
   <div class="card no-print">
     <div class="form-grid">
-      <div class="field"><label data-i18n="batchSelectedInsp">已选检查记录</label><div id="inspSelCount" class="hint">0</div></div>
+      <div class="field"><label data-i18n="batchSelectedInsp">已选检查记录</label><div id="inspSelCount" class="hint">已选 0 条</div></div>
     </div>
     <div class="form-actions">
       <button class="btn-danger" onclick="batchDeleteInspections()" data-i18n="batchDelete">批量删除选中</button>
     </div>
   </div>
-  <div class="tablewrap" id="inspectionList"></div>
+  <div class="tablewrap" id="inspectionList"><div class="empty">该赛事还没有检查记录</div></div>
 </section>
 
 <section id="sec-report" class="section">
@@ -330,9 +329,9 @@ header.topbar,nav.tabs,.section:not(#sec-report),.no-print,.toast,.login-wrap{di
           <option value="stats" data-i18n="reportTypeStats">车辆/车手单站用胎统计表</option>
         </select>
       </div>
-      <div class="field"><label data-i18n="reportSelectEvent">选择赛事</label><select id="rEvent" onchange="fillReportDriverCar();renderReport()"></select></div>
-      <div class="field"><label data-i18n="driver">车手</label><select id="rDriver" onchange="renderReport()"></select></div>
-      <div class="field"><label data-i18n="carNo">车号</label><select id="rCarNo" onchange="renderReport()"></select></div>
+      <div class="field"><label data-i18n="reportSelectEvent">选择赛事</label><select id="rEvent" onchange="fillReportDriverCar();renderReport()"><option value="">请先创建赛事</option></select></div>
+      <div class="field"><label data-i18n="driver">车手</label><select id="rDriver" onchange="renderReport()"><option value="">无匹配</option></select></div>
+      <div class="field"><label data-i18n="carNo">车号</label><select id="rCarNo" onchange="renderReport()"><option value="">无匹配</option></select></div>
     </div>
     <div class="form-actions">
       <button class="btn-primary" onclick="renderReport()" data-i18n="generateReport">生成报表</button>
@@ -348,17 +347,17 @@ header.topbar,nav.tabs,.section:not(#sec-report),.no-print,.toast,.login-wrap{di
   <div class="card">
     <div class="form-grid">
       <div class="field"><label data-i18n="searchKeyword">关键字</label><input id="sKeyword" data-i18n-placeholder="searchKeywordPlaceholder" placeholder="FIA / 标记 / 品牌 / 库位" autocomplete="off"></div>
-      <div class="field"><label data-i18n="eventNameSearch">赛事名称</label><select id="sEvent"><option value="" data-i18n="allEvents">全部赛事</option></select></div>
+      <div class="field"><label data-i18n="eventNameSearch">赛事名称</label><select id="sEvent"><option value="">全部赛事</option></select></div>
       <div class="field"><label data-i18n="driver">车手</label><input id="sDriver" data-i18n-placeholder="driverPlaceholder" placeholder="车手姓名" autocomplete="off"></div>
       <div class="field"><label data-i18n="type">类型</label><select id="sType"><option value="" data-i18n="all">全部</option><option value="干胎" data-i18n="tySlick">干胎</option><option value="雨胎" data-i18n="tyWet">雨胎</option></select></div>
       <div class="field"><label data-i18n="status">状态</label><select id="sStatus"><option value="" data-i18n="all">全部</option><option value="在库" data-i18n="stInStock">在库</option><option value="已装" data-i18n="stMounted">已装</option><option value="已报废" data-i18n="stScrapped">已报废</option></select></div>
       <div class="field"><label data-i18n="kmPreset">里程快捷筛选</label><select id="sKmPreset" onchange="applyKmPreset()">
         <option value="" data-i18n="kmPresetAll">全部里程</option>
         <option value="eq0" data-i18n="kmPresetEq0">当前里程 = 0 km</option>
-        <option value="0_50" data-i18n="kmPreset0_50">0 < 当前里程 < 50 km</option>
+        <option value="0_50" data-i18n="kmPreset0_50">0 &lt; 当前里程 &lt; 50 km</option>
         <option value="50_100" data-i18n="kmPreset50_100">50 ~ 100 km</option>
         <option value="100_200" data-i18n="kmPreset100_200">100 ~ 200 km</option>
-        <option value="gt200" data-i18n="kmPresetGt200">> 200 km</option>
+        <option value="gt200" data-i18n="kmPresetGt200">&gt; 200 km</option>
       </select></div>
       <div class="field"><label data-i18n="kmMin">当前里程 ≥ (km)</label><input id="sMinKm" type="number" step="0.1" inputmode="decimal" placeholder="0" oninput="clearKmPreset()"></div>
       <div class="field"><label data-i18n="kmMax">当前里程 ≤ (km)</label><input id="sMaxKm" type="number" step="0.1" inputmode="decimal" data-i18n-placeholder="kmMaxPlaceholder" placeholder="不限" oninput="clearKmPreset()"></div>
@@ -414,21 +413,21 @@ header.topbar,nav.tabs,.section:not(#sec-report),.no-print,.toast,.login-wrap{di
   </div>
   <div class="card">
     <h3 data-i18n="dbTitle">数据库（品牌 / 赛道 / 型号 / 尺寸 / 节次）</h3>
-    <div class="db-row"><div class="db-label" data-i18n="brand">品牌</div><div class="stat-chips" id="dbBrands"></div><div class="db-add"><input id="dbBrandInput" data-i18n-placeholder="addBrand" placeholder="新增品牌"><button onclick="addDbItem('brands','dbBrandInput')">+</button></div></div>
-    <div class="db-row"><div class="db-label" data-i18n="circuit">赛道</div><div class="stat-chips" id="dbCircuits"></div><div class="db-add"><input id="dbCircuitInput" data-i18n-placeholder="addCircuit" placeholder="新增赛道"><input id="dbCircuitLen" data-i18n-placeholder="lengthKm" placeholder="长度km" style="max-width:90px"><button onclick="addDbCircuit()">+</button></div></div>
-    <div class="db-row"><div class="db-label" data-i18n="model">型号</div><div class="stat-chips" id="dbCompounds"></div><div class="db-add"><input id="dbCompoundInput" data-i18n-placeholder="addModel" placeholder="新增型号"><button onclick="addDbItem('compounds','dbCompoundInput')">+</button></div></div>
-    <div class="db-row"><div class="db-label" data-i18n="size">尺寸</div><div class="stat-chips" id="dbSizes"></div><div class="db-add"><input id="dbSizeInput" data-i18n-placeholder="addSize" placeholder="新增尺寸"><button onclick="addDbItem('sizes','dbSizeInput')">+</button></div></div>
-    <div class="db-row"><div class="db-label" data-i18n="sessionShort">节次</div><div class="stat-chips" id="dbSessions"></div><div class="db-add"><input id="dbSessionInput" data-i18n-placeholder="addSession" placeholder="新增节次"><button onclick="addDbItem('sessions','dbSessionInput')">+</button></div></div>
+    <div class="db-row"><div class="db-label" data-i18n="brand">品牌</div><div class="stat-chips" id="dbBrands"><span class="chip">米其林（MICHELIN） <button onclick="delDbItem('brands',0)">×</button></span><span class="chip">倍耐力（Pirelli） <button onclick="delDbItem('brands',1)">×</button></span><span class="chip">锦湖（KUMHO） <button onclick="delDbItem('brands',2)">×</button></span><span class="chip">马牌（Continental） <button onclick="delDbItem('brands',3)">×</button></span><span class="chip">普利司通（Bridgestone） <button onclick="delDbItem('brands',4)">×</button></span><span class="chip">邓禄普（Dunlop） <button onclick="delDbItem('brands',5)">×</button></span><span class="chip">韩泰（Hankook） <button onclick="delDbItem('brands',6)">×</button></span></div><div class="db-add"><input id="dbBrandInput" data-i18n-placeholder="addBrand" placeholder="新增品牌"><button onclick="addDbItem('brands','dbBrandInput')">+</button></div></div>
+    <div class="db-row"><div class="db-label" data-i18n="circuit">赛道</div><div class="stat-chips" id="dbCircuits"><span class="chip">上海国际赛车场 (5.451) <button onclick="delDbCircuit(0)">×</button></span><span class="chip">珠海国际赛车场 (4.319) <button onclick="delDbCircuit(1)">×</button></span><span class="chip">绍兴国际赛车场 (3.19) <button onclick="delDbCircuit(2)">×</button></span><span class="chip">宁波国际赛道 (4.015) <button onclick="delDbCircuit(3)">×</button></span><span class="chip">天津V1国际赛车场 (3.75) <button onclick="delDbCircuit(4)">×</button></span><span class="chip">浙江国际赛车场 (3.2) <button onclick="delDbCircuit(5)">×</button></span><span class="chip">鄂尔多斯国际赛车场 (3.751) <button onclick="delDbCircuit(6)">×</button></span><span class="chip">成都天府国际赛道 (3.26) <button onclick="delDbCircuit(7)">×</button></span></div><div class="db-add"><input id="dbCircuitInput" data-i18n-placeholder="addCircuit" placeholder="新增赛道"><input id="dbCircuitLen" data-i18n-placeholder="lengthKm" placeholder="长度km" style="max-width:90px"><button onclick="addDbCircuit()">+</button></div></div>
+    <div class="db-row"><div class="db-label" data-i18n="model">型号</div><div class="stat-chips" id="dbCompounds"><span class="chip">ECSTA S700 <button onclick="delDbItem('compounds',0)">×</button></span><span class="chip">ECSTA W701 <button onclick="delDbItem('compounds',1)">×</button></span><span class="chip">Pilot Sport CUP T H1 <button onclick="delDbItem('compounds',2)">×</button></span><span class="chip">P ZERO DHC <button onclick="delDbItem('compounds',3)">×</button></span><span class="chip">P ZERO WH <button onclick="delDbItem('compounds',4)">×</button></span><span class="chip">Pilot Sport Slick <button onclick="delDbItem('compounds',5)">×</button></span></div><div class="db-add"><input id="dbCompoundInput" data-i18n-placeholder="addModel" placeholder="新增型号"><button onclick="addDbItem('compounds','dbCompoundInput')">+</button></div></div>
+    <div class="db-row"><div class="db-label" data-i18n="size">尺寸</div><div class="stat-chips" id="dbSizes"><span class="chip">260/660/18 <button onclick="delDbItem('sizes',0)">×</button></span><span class="chip">27/65/18 <button onclick="delDbItem('sizes',1)">×</button></span><span class="chip">280/660/18 <button onclick="delDbItem('sizes',2)">×</button></span><span class="chip">280/680/18 <button onclick="delDbItem('sizes',3)">×</button></span><span class="chip">240/640/18 <button onclick="delDbItem('sizes',4)">×</button></span><span class="chip">265/645/18 <button onclick="delDbItem('sizes',5)">×</button></span></div><div class="db-add"><input id="dbSizeInput" data-i18n-placeholder="addSize" placeholder="新增尺寸"><button onclick="addDbItem('sizes','dbSizeInput')">+</button></div></div>
+    <div class="db-row"><div class="db-label" data-i18n="sessionShort">节次</div><div class="stat-chips" id="dbSessions"><span class="chip">FP1 <button onclick="delDbItem('sessions',0)">×</button></span><span class="chip">FP2 <button onclick="delDbItem('sessions',1)">×</button></span><span class="chip">FP3 <button onclick="delDbItem('sessions',2)">×</button></span><span class="chip">Q1 <button onclick="delDbItem('sessions',3)">×</button></span><span class="chip">Q2 <button onclick="delDbItem('sessions',4)">×</button></span><span class="chip">Q3 <button onclick="delDbItem('sessions',5)">×</button></span><span class="chip">RACE 1 <button onclick="delDbItem('sessions',6)">×</button></span><span class="chip">RACE 2 <button onclick="delDbItem('sessions',7)">×</button></span><span class="chip">RACE 3 <button onclick="delDbItem('sessions',8)">×</button></span><span class="chip">TEST <button onclick="delDbItem('sessions',9)">×</button></span></div><div class="db-add"><input id="dbSessionInput" data-i18n-placeholder="addSession" placeholder="新增节次"><button onclick="addDbItem('sessions','dbSessionInput')">+</button></div></div>
   </div>
 </section>
 </main>
 </div>
 
-<datalist id="brandList"></datalist>
-<datalist id="compoundList"></datalist>
-<datalist id="sizeList"></datalist>
-<datalist id="circuitList"></datalist>
-<datalist id="sessionList"></datalist>
+<datalist id="brandList"><option value="米其林（MICHELIN）"></option><option value="倍耐力（Pirelli）"></option><option value="锦湖（KUMHO）"></option><option value="马牌（Continental）"></option><option value="普利司通（Bridgestone）"></option><option value="邓禄普（Dunlop）"></option><option value="韩泰（Hankook）"></option></datalist>
+<datalist id="compoundList"><option value="ECSTA S700"></option><option value="ECSTA W701"></option><option value="Pilot Sport CUP T H1"></option><option value="P ZERO DHC"></option><option value="P ZERO WH"></option><option value="Pilot Sport Slick"></option></datalist>
+<datalist id="sizeList"><option value="260/660/18"></option><option value="27/65/18"></option><option value="280/660/18"></option><option value="280/680/18"></option><option value="240/640/18"></option><option value="265/645/18"></option></datalist>
+<datalist id="circuitList"><option value="上海国际赛车场"></option><option value="珠海国际赛车场"></option><option value="绍兴国际赛车场"></option><option value="宁波国际赛道"></option><option value="天津V1国际赛车场"></option><option value="浙江国际赛车场"></option><option value="鄂尔多斯国际赛车场"></option><option value="成都天府国际赛道"></option></datalist>
+<datalist id="sessionList"><option value="FP1"></option><option value="FP2"></option><option value="FP3"></option><option value="Q1"></option><option value="Q2"></option><option value="Q3"></option><option value="RACE 1"></option><option value="RACE 2"></option><option value="RACE 3"></option><option value="TEST"></option></datalist>
 
 <div class="toast" id="toast"></div>
 
@@ -672,6 +671,1227 @@ async function stopScan(){if(html5QrCode){try{await html5QrCode.stop()}catch(e){
 async function scanFia(){if(typeof Html5Qrcode==='undefined'){toast(t('scanLibMissing'),'warn');return}if(html5QrCode){await stopScan();return}scanOverlay=document.createElement('div');scanOverlay.id='scanOverlay';scanOverlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;';scanOverlay.innerHTML='<div id="qrReader" style="width:100%;max-width:420px;background:#fff;border-radius:8px;overflow:hidden;"></div><p style="color:#fff;margin:10px 0;">'+esc(t('scan'))+'</p><div style="display:flex;gap:8px;"><button id="scanPickFile" class="btn-ghost">'+esc(t('image'))+'</button><button id="scanClose" class="btn-ghost">'+esc(t('clear'))+'</button></div>';document.body.appendChild(scanOverlay);document.getElementById('scanClose').onclick=stopScan;document.getElementById('scanPickFile').onclick=()=>{stopScan();document.getElementById('fiaFile').click()};try{html5QrCode=new Html5Qrcode("qrReader");await html5QrCode.start({facingMode:"environment"},{fps:10},(decodedText)=>{const val=cleanFiaCode(decodedText);if(val){$('fia').value=val;toast(t('recognized')+val);stopScan()}},()=>{})}catch(e){toast(t('cameraFail')+(e&&e.message?e.message:e),'warn');stopScan()}}
 
 (async function init(){bindTabs();applyLang();if(!sb){showLogin();$('loginMsg').textContent=t('cloudConnectFailed')+(sbInitError||'');return}try{const {data:{session}}=await sb.auth.getSession();if(session)await enterApp();else showLogin()}catch(e){showLogin();$('loginMsg').textContent=t('readLoginFailed')+(e&&e.message?e.message:e)}sb.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_IN'&&session)enterApp();if(event==='SIGNED_OUT')showLogin()})})();
+</script>
+
+
+<!-- FIA scanner enhancement: zxing-wasm + OCR fallback + enhanced live scan -->
+<script src="https://cdn.jsdelivr.net/npm/zxing-wasm@2.2.0/dist/iife/reader/index.js"></script>
+<script>
+/* FIA tyre label scanner core. Works with @zxing/library and html5-qrcode already loaded.
+ * OCR fallback lazily loads Tesseract.js. No dependency on app globals.
+ */
+(function (global) {
+  'use strict';
+
+  const TESS_SCRIPTS = [
+    'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js',
+    'https://unpkg.com/tesseract.js@5/dist/tesseract.min.js',
+    'https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.0/tesseract.min.js'
+  ];
+  const WASM_SCRIPTS = [
+    'https://cdn.jsdelivr.net/npm/zxing-wasm@2.2.0/dist/iife/reader/index.js',
+    'https://unpkg.com/zxing-wasm@2.2.0/dist/iife/reader/index.js',
+    'https://fastly.jsdelivr.net/npm/zxing-wasm@2.2.0/dist/iife/reader/index.js'
+  ];
+
+  let tesseractPromise = null;
+  let wasmLoadPromise = null;
+  let ocrWorkerPromise = null;
+  let ocrChain = Promise.resolve();
+  let wasmBroken = false;
+
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function tick() { return new Promise(function (r) { setTimeout(r, 0); }); }
+  function now() { return (global.performance && performance.now) ? performance.now() : Date.now(); }
+
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      const existing = Array.prototype.find.call(document.scripts, function (s) { return s.src === src; });
+      if (existing) { resolve(); return; }
+      const s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.onload = function () { resolve(); };
+      s.onerror = function () { reject(new Error('script load failed')); };
+      document.head.appendChild(s);
+    });
+  }
+
+  async function ensureTesseract() {
+    if (global.Tesseract) return true;
+    if (!tesseractPromise) {
+      tesseractPromise = (async function () {
+        for (const url of TESS_SCRIPTS) {
+          try {
+            await loadScript(url);
+            if (global.Tesseract) return true;
+          } catch (e) {}
+        }
+        return false;
+      })();
+    }
+    const ok = await tesseractPromise;
+    if (!ok) tesseractPromise = null;
+    return ok;
+  }
+
+  async function ensureZXingWasm() {
+    if (global.ZXingWASM && typeof global.ZXingWASM.readBarcodes === 'function') return true;
+    if (!wasmLoadPromise) {
+      wasmLoadPromise = (async function () {
+        for (const url of WASM_SCRIPTS) {
+          try {
+            await loadScript(url);
+            if (global.ZXingWASM && typeof global.ZXingWASM.readBarcodes === 'function') return true;
+          } catch (e) {}
+        }
+        return false;
+      })();
+    }
+    const ok = await wasmLoadPromise;
+    if (!ok) wasmLoadPromise = null;
+    return ok;
+  }
+
+  let warmupPromise = null;
+  async function warmup() {
+    if (warmupPromise) return warmupPromise;
+    warmupPromise = (async function () {
+      const ok = await ensureZXingWasm();
+      if (!ok) return false;
+      try {
+        // Trigger lazy WebAssembly binary load at page idle, so first scan is fast.
+        await global.ZXingWASM.readBarcodes(new ImageData(16, 16), { tryHarder: false, maxNumberOfSymbols: 1 });
+      } catch (e) {}
+      return true;
+    })();
+    return warmupPromise;
+  }
+
+  function getOcrWorker(onLog) {
+    if (!ocrWorkerPromise) {
+      ocrWorkerPromise = (async function () {
+        const ok = await ensureTesseract();
+        if (!ok) throw new Error('OCR library not loaded');
+        // Tesseract v5: createWorker(lang, oem, options). OEM 1 = LSTM only.
+        const options = {
+          logger: function (m) {
+            if (onLog && m && m.status) {
+              try { onLog(m.status, typeof m.progress === 'number' ? m.progress : null); } catch (e) {}
+            }
+          }
+        };
+        const w = await global.Tesseract.createWorker('eng', 1, options);
+        try {
+          await w.setParameters({
+            tessedit_char_whitelist: '0123456789',
+            tessedit_pageseg_mode: '6',
+            preserve_interword_spaces: '1'
+          });
+        } catch (e) {}
+        return w;
+      })().catch(function (e) {
+        ocrWorkerPromise = null;
+        throw e;
+      });
+    }
+    return ocrWorkerPromise;
+  }
+
+  function ocrQueued(fn, onLog) {
+    const run = ocrChain.then(async function () {
+      const w = await getOcrWorker(onLog);
+      return fn(w);
+    });
+    ocrChain = run.catch(function () {});
+    return run;
+  }
+
+  /* ---------- canvas helpers ---------- */
+
+  function makeCanvas(w, h) {
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(w));
+    c.height = Math.max(1, Math.round(h));
+    return c;
+  }
+
+  function copyCanvas(src) {
+    const c = makeCanvas(src.width, src.height);
+    c.getContext('2d').drawImage(src, 0, 0);
+    return c;
+  }
+
+  function drawToCanvas(src, sw, sh, maxSide) {
+    const scale = Math.min(1, maxSide / Math.max(sw, sh));
+    const w = Math.max(1, Math.round(sw * scale));
+    const h = Math.max(1, Math.round(sh * scale));
+    const c = makeCanvas(w, h);
+    const ctx = c.getContext('2d');
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(src, 0, 0, sw, sh, 0, 0, w, h);
+    return c;
+  }
+
+  function resizeCanvas(src, maxSide) {
+    const scale = Math.min(1, maxSide / Math.max(src.width, src.height));
+    if (scale >= 0.999) return src;
+    return drawToCanvas(src, src.width, src.height, maxSide);
+  }
+
+  function rotateCanvas(src, deg) {
+    const a = ((deg % 360) + 360) % 360;
+    if (Math.abs(a) < 0.01) return src;
+    if (Math.abs(a - 90) < 0.01) {
+      const c = makeCanvas(src.height, src.width);
+      const x = c.getContext('2d');
+      x.translate(c.width, 0); x.rotate(Math.PI / 2); x.drawImage(src, 0, 0);
+      return c;
+    }
+    if (Math.abs(a - 180) < 0.01) {
+      const c = makeCanvas(src.width, src.height);
+      const x = c.getContext('2d');
+      x.translate(c.width, c.height); x.rotate(Math.PI); x.drawImage(src, 0, 0);
+      return c;
+    }
+    if (Math.abs(a - 270) < 0.01) {
+      const c = makeCanvas(src.height, src.width);
+      const x = c.getContext('2d');
+      x.translate(0, c.height); x.rotate(-Math.PI / 2); x.drawImage(src, 0, 0);
+      return c;
+    }
+    const rad = a * Math.PI / 180;
+    const sin = Math.abs(Math.sin(rad)), cos = Math.abs(Math.cos(rad));
+    const w = Math.round(src.width * cos + src.height * sin);
+    const h = Math.round(src.width * sin + src.height * cos);
+    const c = makeCanvas(w, h);
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.translate(c.width / 2, c.height / 2);
+    ctx.rotate(rad);
+    ctx.drawImage(src, -src.width / 2, -src.height / 2);
+    return c;
+  }
+
+  function cropScale(src, rect, targetMax) {
+    const w = Math.max(1, Math.round(rect.w)), h = Math.max(1, Math.round(rect.h));
+    let scale = targetMax / Math.max(w, h);
+    // limit ridiculous upscale
+    scale = Math.min(scale, 4);
+    if (scale < 0.2) scale = 0.2;
+    const c = makeCanvas(w * scale, h * scale);
+    const ctx = c.getContext('2d');
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(src, rect.x, rect.y, rect.w, rect.h, 0, 0, c.width, c.height);
+    return c;
+  }
+
+  function clampRect(rect, w, h) {
+    let x = Math.max(0, Math.floor(rect.x));
+    let y = Math.max(0, Math.floor(rect.y));
+    let x2 = Math.min(w, Math.ceil(rect.x + rect.w));
+    let y2 = Math.min(h, Math.ceil(rect.y + rect.h));
+    return { x: x, y: y, w: Math.max(1, x2 - x), h: Math.max(1, y2 - y) };
+  }
+
+  function luminanceGray(src) {
+    const c = makeCanvas(src.width, src.height);
+    const ctx = c.getContext('2d');
+    ctx.drawImage(src, 0, 0);
+    const img = ctx.getImageData(0, 0, c.width, c.height);
+    const d = img.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const y = (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) | 0;
+      d[i] = d[i + 1] = d[i + 2] = y;
+    }
+    ctx.putImageData(img, 0, 0);
+    return c;
+  }
+
+  function contrastStretch(src, loPct, hiPct) {
+    loPct = loPct == null ? 1.5 : loPct;
+    hiPct = hiPct == null ? 98.5 : hiPct;
+    const c = makeCanvas(src.width, src.height);
+    const ctx = c.getContext('2d');
+    ctx.drawImage(src, 0, 0);
+    const img = ctx.getImageData(0, 0, c.width, c.height);
+    const d = img.data;
+    const n = c.width * c.height;
+    const hist = new Uint32Array(256);
+    for (let i = 0; i < d.length; i += 4) {
+      const y = (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) | 0;
+      hist[y]++;
+    }
+    let acc = 0, lo = 0, hi = 255;
+    const nlo = n * loPct / 100, nhi = n * hiPct / 100;
+    for (let i = 0; i < 256; i++) { acc += hist[i]; if (acc >= nlo) { lo = i; break; } }
+    acc = 0;
+    for (let i = 0; i < 256; i++) { acc += hist[i]; if (acc >= nhi) { hi = i; break; } }
+    if (hi - lo < 8) { lo = 0; hi = 255; }
+    const scale = 255 / (hi - lo);
+    const lut = new Uint8Array(256);
+    for (let i = 0; i < 256; i++) {
+      const v = Math.round((i - lo) * scale);
+      lut[i] = v < 0 ? 0 : v > 255 ? 255 : v;
+    }
+    for (let i = 0; i < d.length; i += 4) {
+      const y = lut[(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) | 0];
+      d[i] = d[i + 1] = d[i + 2] = y; d[i + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+    return c;
+  }
+
+  function adaptiveThreshold(src, windowSize, C) {
+    windowSize = windowSize || 41;
+    C = C == null ? 8 : C;
+    if (windowSize % 2 === 0) windowSize++;
+    const c = makeCanvas(src.width, src.height);
+    const ctx = c.getContext('2d');
+    ctx.drawImage(src, 0, 0);
+    const img = ctx.getImageData(0, 0, c.width, c.height);
+    const w = c.width, h = c.height, d = img.data;
+    const gray = new Uint8Array(w * h);
+    for (let i = 0, p = 0; i < d.length; i += 4, p++) {
+      gray[p] = (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) | 0;
+    }
+    const W = w + 1;
+    const integral = new Float64Array(W * (h + 1));
+    for (let y = 0; y < h; y++) {
+      let rowSum = 0;
+      for (let x = 0; x < w; x++) {
+        rowSum += gray[y * w + x];
+        integral[(y + 1) * W + x + 1] = integral[y * W + x + 1] + rowSum;
+      }
+    }
+    const r = windowSize >> 1;
+    const out = ctx.createImageData(w, h);
+    const od = out.data;
+    for (let y = 0; y < h; y++) {
+      const y0 = y - r < 0 ? 0 : y - r;
+      const y1 = y + r + 1 > h ? h : y + r + 1;
+      for (let x = 0; x < w; x++) {
+        const x0 = x - r < 0 ? 0 : x - r;
+        const x1 = x + r + 1 > w ? w : x + r + 1;
+        const sum = integral[y1 * W + x1] - integral[y0 * W + x1] - integral[y1 * W + x0] + integral[y0 * W + x0];
+        const mean = sum / ((y1 - y0) * (x1 - x0));
+        const v = gray[y * w + x] < (mean - C) ? 0 : 255;
+        const i = (y * w + x) * 4;
+        od[i] = od[i + 1] = od[i + 2] = v; od[i + 3] = 255;
+      }
+    }
+    ctx.putImageData(out, 0, 0);
+    return c;
+  }
+
+  async function fileToBaseCanvas(file, maxSide) {
+    maxSide = maxSide || 2000;
+    try {
+      if (global.createImageBitmap) {
+        let bmp;
+        try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
+        catch (e) { bmp = await createImageBitmap(file); }
+        const c = drawToCanvas(bmp, bmp.width, bmp.height, maxSide);
+        if (bmp.close) bmp.close();
+        return c;
+      }
+    } catch (e) {}
+    const url = URL.createObjectURL(file);
+    try {
+      const img = await new Promise(function (resolve, reject) {
+        const i = new Image();
+        i.onload = function () { resolve(i); };
+        i.onerror = function () { reject(new Error('image load failed')); };
+        i.src = url;
+      });
+      return drawToCanvas(img, img.naturalWidth || img.width, img.naturalHeight || img.height, maxSide);
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+
+  function canvasToBlob(canvas) {
+    return new Promise(function (resolve) {
+      canvas.toBlob(function (b) { resolve(b); }, 'image/jpeg', 0.85);
+    });
+  }
+
+  /* ---------- label region detection ---------- */
+
+  function findYellowROIs(base) {
+    const max = 420;
+    const scale = Math.min(1, max / Math.max(base.width, base.height));
+    const w = Math.max(1, Math.round(base.width * scale));
+    const h = Math.max(1, Math.round(base.height * scale));
+    const tmp = makeCanvas(w, h);
+    const tctx = tmp.getContext('2d');
+    tctx.drawImage(base, 0, 0, w, h);
+    const data = tctx.getImageData(0, 0, w, h).data;
+    const gray = new Float32Array(w * h);
+    for (let i = 0, p = 0; i < data.length; i += 4, p++) {
+      gray[p] = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+    }
+    let mask = new Uint8Array(w * h);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const i = (y * w + x) * 4;
+        const r = data[i], g = data[i + 1], b = data[i + 2];
+        const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+        const sat = (mx - mn) / (mx + 1);
+        if (r > 125 && g > 95 && b < 170 && (r - b) > 35 && (g - b) > 15 && sat > 0.27 && r >= g - 30) {
+          mask[y * w + x] = 1;
+        }
+      }
+    }
+    // dilate twice to connect broken yellow background across black bars
+    for (let it = 0; it < 2; it++) {
+      const next = mask.slice();
+      for (let y = 1; y < h - 1; y++) {
+        for (let x = 1; x < w - 1; x++) {
+          const p = y * w + x;
+          if (!mask[p]) {
+            if (mask[p - 1] || mask[p + 1] || mask[p - w] || mask[p + w]) next[p] = 1;
+          }
+        }
+      }
+      mask = next;
+    }
+    const visited = new Uint8Array(w * h);
+    const queue = new Int32Array(w * h);
+    const comps = [];
+    for (let y = 1; y < h - 1; y++) {
+      for (let x = 1; x < w - 1; x++) {
+        const start = y * w + x;
+        if (!mask[start] || visited[start]) continue;
+        let head = 0, tail = 0;
+        queue[tail++] = start; visited[start] = 1;
+        let minx = x, maxx = x, miny = y, maxy = y, area = 0;
+        while (head < tail) {
+          const p = queue[head++];
+          const px = p % w, py = (p / w) | 0;
+          area++;
+          if (px < minx) minx = px; if (px > maxx) maxx = px;
+          if (py < miny) miny = py; if (py > maxy) maxy = py;
+          const n1 = p - 1, n2 = p + 1, n3 = p - w, n4 = p + w;
+          if (px > 0 && mask[n1] && !visited[n1]) { visited[n1] = 1; queue[tail++] = n1; }
+          if (px < w - 1 && mask[n2] && !visited[n2]) { visited[n2] = 1; queue[tail++] = n2; }
+          if (py > 0 && mask[n3] && !visited[n3]) { visited[n3] = 1; queue[tail++] = n3; }
+          if (py < h - 1 && mask[n4] && !visited[n4]) { visited[n4] = 1; queue[tail++] = n4; }
+        }
+        const bw = maxx - minx + 1, bh = maxy - miny + 1;
+        const aspect = Math.max(bw / bh, bh / bw);
+        const fill = area / (bw * bh);
+        if (area >= 100 && bw >= 12 && bh >= 7 && aspect <= 18 && fill >= 0.08) {
+          // Edge density inside the component bbox: a real barcode label has
+          // many strong stripes/text edges; concrete/background is smooth.
+          let edge = 0, total = 0;
+          const x0 = Math.max(1, minx), x1 = Math.min(w - 2, maxx);
+          const y0 = Math.max(1, miny), y1 = Math.min(h - 2, maxy);
+          for (let yy = y0; yy <= y1; yy++) {
+            for (let xx = x0; xx <= x1; xx++) {
+              const p = yy * w + xx;
+              const gx = (gray[p - w + 1] + 2 * gray[p + 1] + gray[p + w + 1]) -
+                         (gray[p - w - 1] + 2 * gray[p - 1] + gray[p + w - 1]);
+              const gy = (gray[p + w - 1] + 2 * gray[p + w] + gray[p + w + 1]) -
+                         (gray[p - w - 1] + 2 * gray[p - w] + gray[p - w + 1]);
+              if (Math.sqrt(gx * gx + gy * gy) > 25) edge++;
+              total++;
+            }
+          }
+          const edgeDensity = total ? edge / total : 0;
+          if (edgeDensity >= 0.04) {
+            comps.push({ area: area, minx: minx, maxx: maxx, miny: miny, maxy: maxy, aspect: aspect, fill: fill, edgeDensity: edgeDensity });
+          }
+        }
+      }
+    }
+    comps.sort(function (a, b) {
+      const sa = a.area * (0.1 + a.edgeDensity * 4);
+      const sb = b.area * (0.1 + b.edgeDensity * 4);
+      return sb - sa;
+    });
+    const out = [];
+    const sx = base.width / w, sy = base.height / h;
+    for (const c of comps.slice(0, 5)) {
+      const x = c.minx * sx, y = c.miny * sy, ww = (c.maxx - c.minx + 1) * sx, hh = (c.maxy - c.miny + 1) * sy;
+      const pad = Math.min(Math.max(ww, hh) * 0.25, 80);
+      const rect = clampRect({ x: x - pad, y: y - pad, w: ww + pad * 2, h: hh + pad * 2 }, base.width, base.height);
+      out.push({ rect: rect, tight: clampRect({ x: x, y: y, w: ww, h: hh }, base.width, base.height), area: c.area, aspect: c.aspect });
+    }
+    return out;
+  }
+
+  /* ---------- ZXing barcode decode ---------- */
+
+  function getBarcodeFormats() {
+    if (!global.ZXing) return [];
+    const f = ZXing.BarcodeFormat || {};
+    return [
+      f.CODE_128, f.CODE_39, f.CODE_93, f.CODABAR, f.ITF,
+      f.EAN_13, f.EAN_8, f.UPC_A, f.UPC_E, f.QR_CODE,
+      f.DATA_MATRIX, f.AZTEC, f.PDF_417
+    ].filter(Boolean);
+  }
+
+  function decodeCanvasWithZXingJS(canvas) {
+    if (typeof global.ZXing === 'undefined') return null;
+    try {
+      const hints = new Map();
+      const DT = ZXing.DecodeHintType || {};
+      if (DT.TRY_HARDER !== undefined) hints.set(DT.TRY_HARDER, true);
+      if (DT.ALSO_INVERTED !== undefined) hints.set(DT.ALSO_INVERTED, true);
+      if (DT.CHARACTER_SET !== undefined) hints.set(DT.CHARACTER_SET, 'UTF-8');
+      const formats = getBarcodeFormats();
+      if (formats.length && DT.POSSIBLE_FORMATS !== undefined) hints.set(DT.POSSIBLE_FORMATS, formats);
+
+      let sourceFn = null;
+      if (ZXing.HTMLCanvasElementLuminanceSource) {
+        sourceFn = function (cv) { return new ZXing.HTMLCanvasElementLuminanceSource(cv); };
+      } else if (ZXing.RGBLuminanceSource) {
+        sourceFn = function (cv) {
+          const ctx = cv.getContext('2d');
+          const img = ctx.getImageData(0, 0, cv.width, cv.height);
+          return new ZXing.RGBLuminanceSource(cv.width, cv.height, img.data);
+        };
+      }
+      if (!sourceFn) return null;
+      const bins = [ZXing.HybridBinarizer, ZXing.GlobalHistogramBinarizer].filter(Boolean);
+      for (const B of bins) {
+        try {
+          const source = sourceFn(canvas);
+          const bitmap = new ZXing.BinaryBitmap(new B(source));
+          const reader = new ZXing.MultiFormatReader();
+          reader.setHints(hints);
+          const res = reader.decode(bitmap, hints);
+          if (res && res.getText && res.getText()) return res.getText();
+        } catch (e) {}
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  async function decodeCanvasWithWasm(canvas) {
+    if (!global.ZXingWASM || typeof global.ZXingWASM.readBarcodes !== 'function') return null;
+    try {
+      const ctx = canvas.getContext('2d');
+      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const results = await global.ZXingWASM.readBarcodes(imageData, {
+        tryHarder: true,
+        tryRotate: false,
+        tryDownscale: true,
+        tryInvert: true,
+        maxNumberOfSymbols: 1
+      });
+      if (results && results.length) {
+        for (const r of results) {
+          const text = r && (r.text || r.data);
+          if (text) return text;
+        }
+      }
+    } catch (e) { wasmBroken = true; }
+    return null;
+  }
+
+  async function decodeCanvasWithZXing(canvas) {
+    // Prefer zxing-wasm (ZXing-C++ port): stronger on damaged/odd vendor labels.
+    // Fall back to the older JS decoder when wasm cannot read this rotation
+    // (some low-contrast labels are read by one engine and not the other).
+    if (global.ZXingWASM && !wasmBroken) {
+      const raw = await decodeCanvasWithWasm(canvas);
+      if (raw) return raw;
+    }
+    return decodeCanvasWithZXingJS(canvas);
+  }
+
+  function normalizeCode(raw) {
+    if (raw === null || raw === undefined) return '';
+    let s = String(raw).replace(/[\u0000-\u001f]/g, ' ').trim();
+    if (!s) return '';
+    // Strip common prefix / wrapper
+    s = s.replace(/^\*+|\*+$/g, '').trim();
+    let fia = s.match(/F\s*I\s*A\s*[:：\-=#]?\s*([0-9OILSBZ|]{6,15})/i);
+    if (fia) {
+      const n = digitsFrom(fia[1]);
+      if (n.length >= 6 && n.length <= 15) return n;
+    }
+    // all-digit barcode (allow spaces)
+    let compact = s.replace(/\s+/g, '');
+    if (/^\d{6,15}$/.test(compact)) return compact;
+    // find numeric runs 6-15 digits (prefer longest)
+    const runs = s.match(/\d{6,15}/g) || [];
+    if (runs.length) {
+      runs.sort(function (a, b) { return b.length - a.length; });
+      return runs[0];
+    }
+    // e.g. barcode encodes FIA04... with letters in between, normalize numeric-like chars after FIA
+    if (/^[A-Z0-9][A-Z0-9\-_.\/]{5,29}$/i.test(compact) && (compact.match(/\d/g) || []).length >= 4) {
+      return compact;
+    }
+    return '';
+  }
+
+  function digitsFrom(s) {
+    return String(s).toUpperCase().replace(/[O]/g, '0').replace(/[IL|]/g, '1').replace(/[S]/g, '5').replace(/[B]/g, '8').replace(/[Z]/g, '2').replace(/\D/g, '');
+  }
+
+  function candidatesFromText(text) {
+    if (!text) return [];
+    const up = String(text).toUpperCase();
+    const out = [];
+    const seen = {};
+    function add(v, score) {
+      if (!v || v.length < 6 || v.length > 15) return;
+      if (seen[v] && seen[v] >= score) return;
+      seen[v] = score;
+      out.push({ value: v, score: score });
+    }
+    // explicit FIA prefix (before replacing I with 1)
+    let re = /F\s*I\s*A[^0-9]{0,6}([0-9OILSBZ|]{6,15})/g, m;
+    while ((m = re.exec(up))) {
+      const v = digitsFrom(m[1]);
+      add(v, 100 + v.length);
+    }
+    // normalize numeric-looking letters; then merge digits split by spaces/hyphens
+    let norm = up.replace(/[O]/g, '0').replace(/[IL|]/g, '1').replace(/[S]/g, '5').replace(/[B]/g, '8').replace(/[Z]/g, '2');
+    const lines = norm.split(/[\r\n]+/);
+    for (let line of lines) {
+      line = line.replace(/(\d)[ \t\-]+(?=\d)/g, '$1');
+      const runs = line.match(/\d{6,15}/g) || [];
+      for (const r of runs) add(r, r.length >= 8 ? 30 + r.length : 20 + r.length);
+    }
+    out.sort(function (a, b) { return b.score - a.score; });
+    return out;
+  }
+
+  /* ---------- OCR ---------- */
+
+  async function ocrRead(worker, canvas) {
+    const res = await worker.recognize(canvas);
+    return (res && res.data && res.data.text) ? res.data.text : '';
+  }
+
+  function cropLowerBand(canvas, startFrac, endFrac) {
+    const y = Math.round(canvas.height * startFrac);
+    const y2 = Math.round(canvas.height * endFrac);
+    const h = Math.max(1, y2 - y);
+    const c = makeCanvas(canvas.width, h);
+    const ctx = c.getContext('2d');
+    ctx.drawImage(canvas, 0, y, canvas.width, h, 0, 0, canvas.width, h);
+    return c;
+  }
+
+  function resizeForOcr(canvas) {
+    const target = 1500;
+    const maxSide = Math.max(canvas.width, canvas.height);
+    if (maxSide >= target) return canvas;
+    const scale = Math.min(3.5, target / maxSide);
+    return drawToCanvas(canvas, canvas.width, canvas.height, maxSide * scale);
+  }
+
+  async function tryOcr(roiCanvas, report, token, onLog) {
+    report('fiaOCRStage', 'loading');
+    // ROI canvas is padded; use lower band after rotation where the printed number sits.
+    const angles = [0, -8, 8, -16, 16, -24, 24, 90, -90, 180];
+    let seenAny = false;
+    return await ocrQueued(async function (worker) {
+      for (const ang of angles) {
+        if (isCancelled(token)) throw cancelledError();
+        const rot = rotateCanvas(roiCanvas, ang);
+        const band = cropLowerBand(rot, 0.42, 1.0);
+        const band2 = resizeForOcr(band);
+        const gray = contrastStretch(luminanceGray(band2), 1, 99);
+        if (onLog) report('fiaOCRStage', 'recognize');
+        let text = '';
+        try { text = await ocrRead(worker, gray); } catch (e) { continue; }
+        let cands = candidatesFromText(text).filter(function (c) { return c.value.length >= 8 && c.value.length <= 14; });
+        if (cands.length) return { ok: true, code: cands[0].value, method: 'ocr', raw: text };
+        // Try adaptive threshold if contrast-stretched grayscale yielded nothing
+        if (isCancelled(token)) throw cancelledError();
+        const ad = adaptiveThreshold(band2, 41, 8);
+        try { text = await ocrRead(worker, ad); } catch (e) { text = ''; }
+        cands = candidatesFromText(text).filter(function (c) { return c.value.length >= 8 && c.value.length <= 14; });
+        if (cands.length) return { ok: true, code: cands[0].value, method: 'ocr', raw: text };
+        await tick();
+      }
+      return { ok: false };
+    }, onLog);
+  }
+
+  /* ---------- main recognition ---------- */
+
+  function cancelledError() {
+    const e = new Error('cancelled'); e.name = 'FiaCancelled'; return e;
+  }
+  function isCancelled(token) { return token && token.cancelled; }
+  function checkCancel(token) { if (isCancelled(token)) throw cancelledError(); }
+
+  function coarseAngles() {
+    const arr = [];
+    for (let a = -90; a <= 90; a += 10) arr.push(a);
+    return arr;
+  }
+  function fineAngles() {
+    const arr = [];
+    for (let a = -85; a <= 85; a += 10) arr.push(a);
+    return arr;
+  }
+
+  async function barcodeOnCanvas(canvas, report, token) {
+    // Photographed labels are usually close to horizontal. Try the most
+    // likely skew angles first (raw + contrast per angle), then exhaustive.
+    // Most tyre labels are photographed with vertical bars: rotations near
+    // ±90° (plus label skew) are common. Include those early, along with the
+    // near-horizontal cases. Order matters for speed.
+    const quick = [0, -30, 30, -70, 70, 20, -20, 90, -90, 180, 40, -40, 60, -60, 80, -80, 100, -100, 10, -10, 50, -50, 110, -110];
+    const tried = {};
+    const gray = contrastStretch(luminanceGray(canvas), 1, 99);
+    const tryAngle = async function (img, ang, report) {
+      checkCancel(token);
+      if (report) report('fiaBarcodeStage', acAngleLabel(ang));
+      const rot = rotateCanvas(img, ang);
+      const raw = await decodeCanvasWithZXing(rot);
+      const code = normalizeCode(raw);
+      await tick();
+      return code;
+    };
+    for (const ang of quick) {
+      tried[ang] = true;
+      let code = await tryAngle(canvas, ang, report);
+      if (code) return code;
+      code = await tryAngle(gray, ang, report);
+      if (code) return code;
+    }
+    const all = [];
+    for (let a = -90; a <= 90; a += 5) if (!tried[a]) all.push(a);
+    for (const ang of all) {
+      let code = await tryAngle(canvas, ang, report);
+      if (code) return code;
+      code = await tryAngle(gray, ang, report);
+      if (code) return code;
+    }
+    // Last resort: local adaptive threshold for uneven lighting / damaged labels.
+    const ad = adaptiveThreshold(canvas, Math.max(31, Math.min(81, (Math.min(canvas.width, canvas.height) >> 4) | 1)), 8);
+    for (const ang of quick) {
+      let code = await tryAngle(ad, ang, report);
+      if (code) return code;
+    }
+    return '';
+  }
+
+  function acAngleLabel(a) { return 'angle ' + a + '°'; }
+
+  function addTiles(base, list) {
+    const w = base.width, h = base.height;
+    const tw = Math.min(w, Math.round(w * 0.55)), th = Math.min(h, Math.round(h * 0.55));
+    const xs = [0, Math.round((w - tw) / 2), Math.max(0, w - tw)];
+    const ys = [0, Math.round((h - th) / 2), Math.max(0, h - th)];
+    for (let j = 0; j < ys.length; j++) {
+      for (let i = 0; i < xs.length; i++) {
+        const rect = clampRect({ x: xs[i], y: ys[j], w: tw, h: th }, w, h);
+        list.push({ canvas: cropScale(base, rect, 1500), kind: 'tile' });
+      }
+    }
+  }
+
+  async function recognizeCanvas(base, callbacks) {
+    callbacks = callbacks || {};
+    const token = { cancelled: false };
+    const report = callbacks.onProgress || function () {};
+    const onLog = callbacks.onOcrLog || function () {};
+    const result = { ok: false, code: '', method: '', raw: '' };
+    const skipBarcode = !!callbacks.forceOCR;
+    const yellow = findYellowROIs(base);
+    const roiCanvases = [];
+    for (const r of yellow.slice(0, 3)) {
+      const c = cropScale(base, r.rect, 1800);
+      const tw = r.tight.w, th = r.tight.h;
+      const padT = Math.min(Math.max(tw, th) * 0.12, 40);
+      const tightRect = clampRect({ x: r.tight.x - padT, y: r.tight.y - padT, w: tw + padT * 2, h: th + padT * 2 }, base.width, base.height);
+      roiCanvases.push({ canvas: c, tight: cropScale(base, tightRect, 1800), info: r });
+    }
+    callbacks.onToken && callbacks.onToken(token);
+
+    // Stage 1: barcode on detected label areas
+    if (!skipBarcode) {
+      for (const roi of roiCanvases) {
+        if (isCancelled(token)) throw cancelledError();
+        report('fiaBarcodeStage', 'label');
+        const code = await barcodeOnCanvas(roi.canvas, report, token);
+        if (code) return Object.assign(result, { ok: true, code: code, method: 'barcode' });
+      }
+    }
+
+    // Stage 2: OCR on detected label areas
+    if (roiCanvases.length) {
+      const ocrOk = await ensureTesseract();
+      if (!ocrOk) {
+        callbacks.onOcrUnavailable && callbacks.onOcrUnavailable();
+      } else {
+        for (const roi of roiCanvases.slice(0, 2)) {
+          if (isCancelled(token)) throw cancelledError();
+          try {
+            const r = await tryOcr(roi.tight, report, token, onLog);
+            if (r && r.ok) {
+              return Object.assign(result, { ok: true, code: r.code, method: 'ocr', raw: r.raw || '' });
+            }
+          } catch (e) {
+            if (e && e.name === 'FiaCancelled') throw e;
+            // OCR failed on this ROI; try next
+          }
+        }
+      }
+    }
+
+    // Stage 3: general barcode search (center, full, 3x3 tiles)
+    if (!skipBarcode) {
+      const general = [];
+      general.push({ canvas: cropScale(base, clampRect({ x: base.width * 0.1, y: base.height * 0.1, w: base.width * 0.8, h: base.height * 0.8 }, base.width, base.height), 1600), kind: 'center' });
+      general.push({ canvas: resizeCanvas(base, 1600), kind: 'full' });
+      addTiles(base, general);
+      for (const cand of general) {
+        if (isCancelled(token)) throw cancelledError();
+        report('fiaBarcodeStage', cand.kind);
+        const code = await barcodeOnCanvas(cand.canvas, report, token);
+        if (code) return Object.assign(result, { ok: true, code: code, method: 'barcode' });
+      }
+    }
+
+    // Stage 4: OCR fallback for non-yellow labels: center crop (more conservative angles)
+    if (!roiCanvases.length || skipBarcode) {
+      const ocrOk = await ensureTesseract();
+      if (ocrOk) {
+        const center = cropScale(base, clampRect({ x: base.width * 0.12, y: base.height * 0.12, w: base.width * 0.76, h: base.height * 0.76 }, base.width, base.height), 1500);
+        try {
+          const r = await tryOcr(center, report, token, onLog);
+          if (r && r.ok) return Object.assign(result, { ok: true, code: r.code, method: 'ocr', raw: r.raw || '' });
+        } catch (e) { if (e && e.name === 'FiaCancelled') throw e; }
+      }
+    }
+    return result;
+  }
+
+  async function recognizeFile(file, opts) {
+    opts = opts || {};
+    try { await ensureZXingWasm(); } catch (e) {}
+    let token = { cancelled: false };
+    const base = await fileToBaseCanvas(file, opts.maxSide || 2000);
+    if (opts.onToken) opts.onToken(token);
+    return await recognizeCanvas(base, {
+      onProgress: opts.onProgress,
+      onOcrLog: opts.onOcrLog,
+      onOcrUnavailable: opts.onOcrUnavailable,
+      forceOCR: !!opts.forceOCR,
+      warmOcr: !!opts.warmOcr,
+      onToken: function (t) { token = t; if (opts.onToken) opts.onToken(t); }
+    });
+  }
+
+  async function debugOcr(file, onText) {
+    await ensureTesseract();
+    const base = await fileToBaseCanvas(file, 2000);
+    const rois = findYellowROIs(base);
+    if (!rois.length) return [];
+    const r = rois[0];
+    const tw = r.tight.w, th = r.tight.h;
+    const padT = Math.min(Math.max(tw, th) * 0.12, 40);
+    const tightRect = clampRect({ x: r.tight.x - padT, y: r.tight.y - padT, w: tw + padT * 2, h: th + padT * 2 }, base.width, base.height);
+    const img = cropScale(base, tightRect, 1800);
+    const results = [];
+    return await ocrQueued(async function (worker) {
+      const angles = [0, -5, 5, -10, 10, -15, 15, -20, 20, -25, 25, -30, 30, 90, -90, 180];
+      for (const ang of angles) {
+        const rot = rotateCanvas(img, ang);
+        for (const bandSpec of [[0.42, 1.0], [0, 0.5]]) {
+          const band = resizeForOcr(cropLowerBand(rot, bandSpec[0], bandSpec[1]));
+          const gray = contrastStretch(luminanceGray(band), 1, 99);
+          let text = '';
+          try { text = await ocrRead(worker, gray); } catch (e) { continue; }
+          const rec = { angle: ang, band: bandSpec[0] + '-' + bandSpec[1], text: text };
+          results.push(rec);
+          if (onText) onText(rec);
+        }
+      }
+      return results;
+    }, null);
+  }
+
+  global.FiaScanner = {
+    recognizeFile: recognizeFile,
+    recognizeCanvas: recognizeCanvas,
+    ensureZXingWasm: ensureZXingWasm,
+    ensureTesseract: ensureTesseract,
+    warmup: warmup,
+    rotateCanvas: rotateCanvas,
+    debugOcr: debugOcr,
+    normalizeCode: normalizeCode,
+    candidatesFromText: candidatesFromText,
+    findYellowROIs: findYellowROIs,
+    decodeCanvasWithZXing: decodeCanvasWithZXing,
+    _fileToBaseCanvas: fileToBaseCanvas
+  };
+})(window);
+
+</script>
+<script>
+/* App binding for enhanced FIA scanner. Append after the main app script. */
+(function () {
+  'use strict';
+
+  const FIA_EXTRA = {
+    'zh-CN': {
+      fiaWorkTitle: '正在识别 FIA 标签',
+      fiaStageEngine: '正在加载条码识别引擎…',
+      fiaStageBarcode: '正在扫描条码…',
+      fiaStageOCR: '条码未直读，正在尝试 OCR 数字识别…',
+      fiaOcrLoading: 'OCR 首次加载可能较慢，请稍候…',
+      fiaOKBarcode: '条码识别成功：',
+      fiaOKOCR: 'OCR 识别成功，请核对：',
+      fiaOCRConfirm: 'OCR 识别结果：{code}\n该结果仅供参考，请核对标签后确认是否填入。',
+      fiaFail: '未识别到条码或编号，请手动输入或换一张清晰照片',
+      fiaCancel: '取消',
+      fiaLivePrompt: '将条码放在取景框内，保持清晰；横放或竖放均可',
+      fiaAlbum: '相册/图片识别',
+      fiaClose: '关闭',
+      fiaCameraFail: '摄像头打开失败：',
+      fiaNoCamera: '当前环境不能使用摄像头，请用「图片」识别或手动输入',
+      fiaEngineFail: '识别引擎加载失败，请检查网络后重试，或手动输入',
+      fiaOcrUnavailable: 'OCR 组件加载失败，请手动输入或重试'
+    },
+    'zh-TW': {
+      fiaWorkTitle: '正在識別 FIA 標籤',
+      fiaStageEngine: '正在載入條碼識別引擎…',
+      fiaStageBarcode: '正在掃描條碼…',
+      fiaStageOCR: '條碼未直讀，正在嘗試 OCR 數字識別…',
+      fiaOcrLoading: 'OCR 首次載入可能較慢，請稍候…',
+      fiaOKBarcode: '條碼識別成功：',
+      fiaOKOCR: 'OCR 識別成功，請核對：',
+      fiaOCRConfirm: 'OCR 識別結果：{code}\n此結果僅供參考，請核對標籤後確認是否填入。',
+      fiaFail: '未識別到條碼或編號，請手動輸入或換一張清晰照片',
+      fiaCancel: '取消',
+      fiaLivePrompt: '將條碼放在取景框內，保持清晰；橫放或豎放均可',
+      fiaAlbum: '相冊/圖片識別',
+      fiaClose: '關閉',
+      fiaCameraFail: '攝像頭打開失敗：',
+      fiaNoCamera: '目前環境不能使用攝像頭，請用「圖片」識別或手動輸入',
+      fiaEngineFail: '識別引擎載入失敗，請檢查網絡後重試，或手動輸入',
+      fiaOcrUnavailable: 'OCR 組件載入失敗，請手動輸入或重試'
+    },
+    'en': {
+      fiaWorkTitle: 'Recognizing FIA label',
+      fiaStageEngine: 'Loading barcode engine…',
+      fiaStageBarcode: 'Scanning barcode…',
+      fiaStageOCR: 'Barcode not found; trying OCR…',
+      fiaOcrLoading: 'Loading OCR for the first time, please wait…',
+      fiaOKBarcode: 'Barcode recognized: ',
+      fiaOKOCR: 'OCR recognized, please verify: ',
+      fiaOCRConfirm: 'OCR result: {code}\nThis is a best-effort result. Verify against the label before accepting.',
+      fiaFail: 'No barcode or number found. Enter manually or try a clearer photo.',
+      fiaCancel: 'Cancel',
+      fiaLivePrompt: 'Place the barcode inside the frame. Horizontal or vertical is fine.',
+      fiaAlbum: 'Album / Image',
+      fiaClose: 'Close',
+      fiaCameraFail: 'Camera failed: ',
+      fiaNoCamera: 'Camera is not available here. Use Image or enter the code manually.',
+      fiaEngineFail: 'Scanner engine failed to load. Check network or enter the code manually.',
+      fiaOcrUnavailable: 'OCR component failed to load. Enter manually or retry.'
+    }
+  };
+
+  if (typeof I18N !== 'undefined') {
+    Object.keys(FIA_EXTRA).forEach(function (l) {
+      if (!I18N[l]) I18N[l] = {};
+      Object.assign(I18N[l], FIA_EXTRA[l]);
+    });
+  }
+
+  function tr(k, vars) {
+    try {
+      if (typeof t === 'function') {
+        const s = t(k, vars);
+        if (s && s !== k) return s;
+      }
+    } catch (e) {}
+    return k;
+  }
+  function esc(s) {
+    return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (m) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m];
+    });
+  }
+  function say(msg, type) {
+    try { if (typeof toast === 'function') { toast(msg, type); return; } } catch (e) {}
+  }
+  function fiaInput() { return document.getElementById('fia'); }
+  function setFiaValue(code) {
+    const el = fiaInput();
+    if (!el) return;
+    el.value = code;
+    try {
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+      el.dispatchEvent(new Event('change', { bubbles: true }));
+    } catch (e) {}
+  }
+
+  /* ---------- progress overlay for file recognition ---------- */
+  let currentJob = 0;
+  let currentToken = null;
+  let activeOverlay = null;
+  let activeMsg = null;
+
+  function closeProgressOverlay() {
+    if (activeOverlay && activeOverlay.parentNode) activeOverlay.parentNode.removeChild(activeOverlay);
+    activeOverlay = null;
+    activeMsg = null;
+  }
+  function setProgressMessage(msg) {
+    if (activeMsg) activeMsg.textContent = msg;
+  }
+  function openProgressOverlay(titleText, initialMsg) {
+    closeProgressOverlay();
+    const ov = document.createElement('div');
+    ov.id = 'fia-progress-overlay';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+    ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:99998;display:flex;align-items:center;justify-content:center;padding:16px;';
+    const box = document.createElement('div');
+    box.style.cssText = 'background:#111827;color:#fff;border-radius:12px;padding:20px;width:100%;max-width:420px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.45);';
+    const title = document.createElement('div');
+    title.style.cssText = 'font-size:16px;font-weight:700;margin-bottom:12px;';
+    title.textContent = titleText;
+    const msg = document.createElement('div');
+    msg.style.cssText = 'font-size:13px;line-height:1.6;color:#cbd5e1;min-height:48px;white-space:pre-line;word-break:break-word;';
+    msg.textContent = initialMsg || '';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.style.cssText = 'margin-top:16px;padding:10px 18px;border:none;border-radius:6px;background:#d32f2f;color:#fff;font-size:14px;cursor:pointer;';
+    btn.textContent = tr('fiaCancel');
+    btn.onclick = function () { cancelCurrentJob(); };
+    box.appendChild(title); box.appendChild(msg); box.appendChild(btn);
+    ov.appendChild(box);
+    document.body.appendChild(ov);
+    activeOverlay = ov;
+    activeMsg = msg;
+  }
+  function cancelCurrentJob() {
+    currentJob++;
+    if (currentToken) {
+      try { currentToken.cancelled = true; } catch (e) {}
+      currentToken = null;
+    }
+    closeProgressOverlay();
+  }
+
+  /* ---------- live camera scanner (uses zxing-wasm, robust to rotate) ---------- */
+  let liveOverlay = null;
+  let liveVideo = null;
+  let liveStream = null;
+  let liveRunning = false;
+  let liveBusy = false;
+  let liveRaf = null;
+  let liveCanvas = null;
+
+  function closeLiveOverlay() {
+    liveRunning = false;
+    if (liveRaf) { try { cancelAnimationFrame(liveRaf); } catch (e) {} liveRaf = null; }
+    if (liveStream) {
+      try { liveStream.getTracks().forEach(function (trk) { try { trk.stop(); } catch (e) {} }); } catch (e) {}
+      liveStream = null;
+    }
+    if (liveOverlay && liveOverlay.parentNode) liveOverlay.parentNode.removeChild(liveOverlay);
+    liveOverlay = null;
+    liveVideo = null;
+    liveBusy = false;
+  }
+  function openLiveOverlay() {
+    closeLiveOverlay();
+    const ov = document.createElement('div');
+    ov.id = 'fia-live-overlay';
+    ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.86);z-index:99999;display:flex;align-items:center;justify-content:center;padding:14px;';
+    const box = document.createElement('div');
+    box.style.cssText = 'background:#111827;border-radius:12px;padding:12px;width:100%;max-width:540px;color:#fff;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5);';
+    box.innerHTML =
+      '<div style="position:relative;border-radius:8px;overflow:hidden;background:#000;aspect-ratio:4/3;max-height:65vh;">' +
+        '<video id="fia-live-video" playsinline autoplay muted style="width:100%;height:100%;object-fit:contain;display:block;background:#000;"></video>' +
+        '<div style="position:absolute;left:8%;right:8%;top:34%;height:32%;border:2px solid rgba(255,255,255,.9);border-radius:8px;pointer-events:none;box-shadow:0 0 0 9999px rgba(0,0,0,.22);"></div>' +
+      '</div>' +
+      '<div style="font-size:12px;line-height:1.5;color:#cbd5e1;margin:10px 0;">' + esc(tr('fiaLivePrompt')) + '</div>' +
+      '<div style="display:flex;gap:8px;justify-content:center;">' +
+        '<button id="fia-live-album" type="button" style="padding:10px 14px;border:none;border-radius:6px;background:#6b7280;color:#fff;font-size:14px;">' + esc(tr('fiaAlbum')) + '</button>' +
+        '<button id="fia-live-close" type="button" style="padding:10px 14px;border:none;border-radius:6px;background:#d32f2f;color:#fff;font-size:14px;">' + esc(tr('fiaClose')) + '</button>' +
+      '</div>';
+    ov.appendChild(box);
+    document.body.appendChild(ov);
+    liveOverlay = ov;
+
+    const albumBtn = document.getElementById('fia-live-album');
+    const closeBtn = document.getElementById('fia-live-close');
+    if (albumBtn) albumBtn.onclick = function () {
+      closeLiveOverlay();
+      const fi = document.getElementById('fiaFile');
+      if (fi) fi.click();
+    };
+    if (closeBtn) closeBtn.onclick = closeLiveOverlay;
+    return document.getElementById('fia-live-video');
+  }
+
+  async function startLiveScan() {
+    if (liveRunning) { closeLiveOverlay(); return; }
+    closeProgressOverlay();
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      say(tr('fiaNoCamera'), 'warn');
+      return;
+    }
+    const wasmOk = await FiaScanner.ensureZXingWasm();
+    if (!wasmOk && typeof ZXing === 'undefined') {
+      say(tr('fiaEngineFail'), 'warn');
+      return;
+    }
+    const video = openLiveOverlay();
+    if (!video) return;
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: false,
+        video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } }
+      });
+      if (!liveOverlay) { stream.getTracks().forEach(function (t) { t.stop(); }); return; }
+      liveStream = stream;
+      liveVideo = video;
+      video.srcObject = stream;
+      await video.play();
+      liveRunning = true;
+      liveBusy = false;
+      const canvas = document.createElement('canvas');
+      liveCanvas = canvas;
+      let last = 0, frame = 0;
+      const schedule = function () {
+        if (!liveRunning) return;
+        liveRaf = requestAnimationFrame(loop);
+      };
+      const loop = async function () {
+        if (!liveRunning) return;
+        const now = performance.now();
+        if (liveBusy || now - last < 220 || !video.videoWidth || !video.videoHeight) { schedule(); return; }
+        liveBusy = true; last = now; frame++;
+        try {
+          const vw = video.videoWidth, vh = video.videoHeight;
+          const maxSide = 1280;
+          const scale = Math.min(1, maxSide / Math.max(vw, vh));
+          const w = Math.max(1, Math.round(vw * scale)), h = Math.max(1, Math.round(vh * scale));
+          if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(video, 0, 0, w, h);
+          const angles = frame % 2 === 0 ? [0, -90] : [-90, 0];
+          for (const ang of angles) {
+            if (!liveRunning) break;
+            const cv = ang === 0 ? canvas : FiaScanner.rotateCanvas(canvas, ang);
+            const raw = await FiaScanner.decodeCanvasWithZXing(cv);
+            const code = FiaScanner.normalizeCode(raw);
+            if (code && liveRunning) {
+              closeLiveOverlay();
+              setFiaValue(code);
+              say(tr('fiaOKBarcode') + code);
+              return;
+            }
+          }
+        } catch (e) {}
+        liveBusy = false;
+        if (liveRunning) schedule();
+      };
+      schedule();
+    } catch (e) {
+      const msg = (e && e.message) ? e.message : String(e);
+      closeLiveOverlay();
+      say(tr('fiaCameraFail') + msg, 'warn');
+    }
+  }
+
+  /* ---------- override file handler and scan button ---------- */
+  window.onFiaFile = async function (input) {
+    const file = input && input.files && input.files[0];
+    if (!file) return;
+    try { input.value = ''; } catch (e) {}
+    closeLiveOverlay();
+    if (currentToken) { try { currentToken.cancelled = true; } catch (e) {} }
+    currentJob++;
+    const job = currentJob;
+    const token = { cancelled: false };
+    currentToken = token;
+    openProgressOverlay(tr('fiaWorkTitle'), tr('fiaStageEngine'));
+    try {
+      const wasmOk = await FiaScanner.ensureZXingWasm();
+      if (!wasmOk && typeof ZXing === 'undefined') {
+        closeProgressOverlay();
+        say(tr('fiaEngineFail'), 'warn');
+        return;
+      }
+      if (job !== currentJob) return;
+      setProgressMessage(tr('fiaStageBarcode'));
+      const res = await FiaScanner.recognizeFile(file, {
+        maxSide: 2000,
+        onProgress: function (stage, detail) {
+          if (job !== currentJob) return;
+          if (stage === 'fiaOCRStage') setProgressMessage(tr('fiaStageOCR'));
+          else setProgressMessage(tr('fiaStageBarcode'));
+        },
+        onOcrLog: function (status, progress) {
+          if (job !== currentJob) return;
+          if (typeof progress === 'number') setProgressMessage(tr('fiaOcrLoading') + ' ' + Math.round(progress * 100) + '%');
+          else setProgressMessage(tr('fiaStageOCR'));
+        },
+        onOcrUnavailable: function () {
+          if (job === currentJob) say(tr('fiaOcrUnavailable'), 'warn');
+        },
+        onToken: function (tk) {
+          currentToken = tk;
+          if (job !== currentJob) { try { tk.cancelled = true; } catch (e) {} }
+        }
+      });
+      if (job !== currentJob || token.cancelled) return;
+      closeProgressOverlay();
+      if (res && res.ok && res.code) {
+        if (res.method === 'ocr') {
+          const ok = window.confirm(tr('fiaOCRConfirm', { code: res.code }));
+          if (ok) {
+            setFiaValue(res.code);
+            say(tr('fiaOKOCR') + res.code);
+          }
+        } else {
+          setFiaValue(res.code);
+          say(tr('fiaOKBarcode') + res.code);
+        }
+      } else {
+        say(tr('fiaFail'), 'warn');
+      }
+    } catch (e) {
+      if (e && e.name === 'FiaCancelled') return;
+      if (job === currentJob) {
+        closeProgressOverlay();
+        say(tr('fiaEngineFail') + (e && e.message ? ' ' + e.message : ''), 'warn');
+      }
+    } finally {
+      if (currentToken === token) currentToken = null;
+      if (job === currentJob) closeProgressOverlay();
+    }
+  };
+
+  window.scanFia = function () { return startLiveScan(); };
+  window.stopScan = function () { closeLiveOverlay(); };
+  window.addEventListener('pagehide', closeLiveOverlay);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) closeLiveOverlay();
+  });
+
+  // Pre-warm the wasm binary while idle, so the first image scan is fast.
+  setTimeout(function () {
+    try { if (window.FiaScanner) FiaScanner.warmup(); } catch (e) {}
+  }, 1000);
+})();
+
 </script>
 </body>
 </html>
